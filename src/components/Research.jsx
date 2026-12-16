@@ -14,7 +14,7 @@ export default function Research() {
         <div className="band research">
           <div className="library-head">
             <div>
-              <div className="cap">04 / Academic work</div>
+              <div className="cap">Academic work</div>
               <h2>
                 Research <i>library</i>
               </h2>

@@ -96,6 +96,10 @@ export default function keypad({ root, one, all, reduce, listen, reveal, interse
     selectKey((i + 16) % 16, true, step);
   }
   selectKey(0, false);
+  const more = one(".sk-more");
+  listen(more, "toggle", () => {
+    if (more.open) reveal(more, "nearest");
+  });
   keys.forEach((k, i) => {
     k.onclick = () => press(i);
     k.onkeydown = (e) => {

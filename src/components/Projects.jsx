@@ -184,7 +184,7 @@ export default function Projects() {
         <div className="band projects">
           <div className="project-head">
             <div>
-              <div className="cap">02 / Projects</div>
+              <div className="cap">Projects</div>
               <h2>
                 Selected <i>work</i>
               </h2>

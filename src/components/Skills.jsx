@@ -8,7 +8,7 @@ export default function Skills() {
       <div className="viewport">
         <div className="band desk">
           <div className="sk-heading">
-            <div className="cap">03 / Technical skills</div>
+            <div className="cap">Technical skills</div>
             <h2>
               My <i>toolkit</i>
             </h2>

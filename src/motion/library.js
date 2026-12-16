@@ -54,14 +54,14 @@ export default function library({ one, all, reduce, reveal, listen }) {
   tabs.forEach(
     (b, i) =>
       (b.onclick = () => {
+        const panel = one("#" + b.getAttribute("aria-controls"));
         if (i === selected) {
-          const p = one("#" + b.getAttribute("aria-controls"));
-          p.hidden = !p.hidden;
-          b.setAttribute("aria-expanded", String(!p.hidden));
+          panel.hidden = !panel.hidden;
+          b.setAttribute("aria-expanded", String(!panel.hidden));
         } else {
           choose(i);
-          seeBook();
         }
+        if (!panel.hidden) reveal(panel, "nearest");
       }),
   );
   pauseBook.onclick = () => {

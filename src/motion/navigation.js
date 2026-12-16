@@ -96,6 +96,8 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
   });
   function release(e) {
     if (e.pointerId !== gesture?.id) return;
+    // A touched link loses its implicit capture when the drawer takes over.
+    if (e.type === "lostpointercapture" && e.target !== drawer) return;
     const dx = e.clientX - gesture.x;
     if (
       e.type === "pointerup" &&

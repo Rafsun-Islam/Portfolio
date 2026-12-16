@@ -1,6 +1,7 @@
 import { personal, projects } from "../data";
-export default function terminal({ root, one, all, reduce, listen, intersections }) {
+export default function terminal({ root, one, all, reduce, listen, intersections, reveal }) {
   const shell = one(".term"),
+    transcript = one(".termtext"),
     pause = one(".term-pause"),
     again = one(".term-replay"),
     prompt = one(".prompt input"),
@@ -9,6 +10,7 @@ export default function terminal({ root, one, all, reduce, listen, intersections
     const btn = b.querySelector(".command"),
       txt = btn.querySelector("span");
     return {
+      block: b,
       btn,
       txt,
       name: txt.textContent,
@@ -51,9 +53,12 @@ export default function terminal({ root, one, all, reduce, listen, intersections
     started = true;
     reset();
     result.hidden = true;
+    transcript.hidden = false;
+    blocks.forEach(({ block }, i) => {
+      if (index === -1 || index === i) block.hidden = false;
+    });
     if (reduce) {
       if (index >= 0) {
-        blocks[index].btn.focus({ preventScroll: true });
         result.hidden = false;
         result.textContent = blocks[index].name + " · Output shown above.";
       }
@@ -102,6 +107,10 @@ export default function terminal({ root, one, all, reduce, listen, intersections
     { threshold: 0 },
   );
   observer.observe(shell);
+  const scholarships = one(".education details");
+  listen(scholarships, "toggle", () => {
+    if (scholarships.open) reveal(scholarships, "nearest");
+  });
   listen(document, "visibilitychange", schedule);
   pause.onclick = () => {
     paused = !paused;
@@ -130,13 +139,17 @@ export default function terminal({ root, one, all, reduce, listen, intersections
     const i = blocks.findIndex((b) => b.name === cmd);
     if (i >= 0 || cmd === "replay") {
       runLines(i);
+      if (i >= 0) reveal(blocks[i].block);
       return;
     }
     reset();
     result.replaceChildren();
     result.hidden = false;
     if (cmd === "clear") {
+      transcript.hidden = true;
+      blocks.forEach(({ block }) => (block.hidden = true));
       result.hidden = true;
+      prompt.focus({ preventScroll: true });
       return;
     }
     if (cmd === "education") {
@@ -156,6 +169,7 @@ export default function terminal({ root, one, all, reduce, listen, intersections
       result.textContent =
         "whoami · cat skills.json · npm run hire-ready · education · projects · contact · replay · clear";
     else result.textContent = "Unknown command. Type help to see the list.";
+    reveal(one(".prompt"), "end");
   }
   if (reduce) {
     pause.hidden = true;

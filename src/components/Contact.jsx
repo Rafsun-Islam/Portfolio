@@ -11,7 +11,7 @@ export default function Contact() {
       <div className="viewport">
         <div className="band contact">
           <div className="contact-top">
-            <div className="cap">06 / Contact</div>
+              <div className="cap">Contact</div>
             <div className="meta">
               <svg
                 width="15"

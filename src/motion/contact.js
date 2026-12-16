@@ -1,4 +1,4 @@
-export default function contact({ one, all, reduce, reveal }) {
+export default function contact({ one, all, reduce, reveal, resizes }) {
   const art = one(".post-button"),
     letterspace = one(".letterspace"),
     editor = one("#rt-letter"),
@@ -7,7 +7,8 @@ export default function contact({ one, all, reduce, reveal }) {
     copy = one(".copy-address"),
     addr = one(".my-address"),
     nameInput = one("[name=name]"),
-    feedback = one(".copy-feedback");
+    feedback = one(".copy-feedback"),
+    status = one(".mail-status");
   let back = start,
     notifyTimer;
   function compose(open, source) {
@@ -24,6 +25,11 @@ export default function contact({ one, all, reduce, reveal }) {
     } else back.focus({ preventScroll: true });
   }
   start.onclick = () => compose(editor.hidden, start);
+  resizes(() => {
+    if (editor.hidden || !status.textContent) return;
+    const form = editor.getBoundingClientRect();
+    if (form.top < innerHeight && form.bottom > 0) reveal(status, "nearest");
+  }).observe(status);
   art.onclick = () => compose(true, art);
   close.onclick = () => compose(false);
   editor.onkeydown = (e) => {

@@ -19,8 +19,15 @@ export default function projects({
     stops = all(".stopcity");
   let current = 0,
     halted = reduce;
+  function vaultTransitions() {
+    return demos[3].getAnimations({ subtree: true }).filter((a) => "transitionProperty" in a);
+  }
   function updateMotion() {
     area.classList.toggle("stopped", halted);
+    for (const motion of vaultTransitions()) {
+      if (halted) motion.pause();
+      else motion.play();
+    }
     requestPaint();
     stops.forEach((b) =>
       b.setAttribute("aria-label", halted ? "Play project animation" : "Pause project animation"),
@@ -48,6 +55,7 @@ export default function projects({
         const panel = one("#" + b.getAttribute("aria-controls"));
         panel.hidden = !panel.hidden;
         b.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) reveal(panel, "nearest");
       }),
   );
   stops.forEach(
@@ -450,7 +458,7 @@ export default function projects({
     if (i === 0 && phase > 0.15) {
       origin = phase = 0;
     }
-    if (reduce) {
+    if (reduce || halted) {
       phase = goal;
       goal = null;
     }
@@ -850,24 +858,20 @@ export default function projects({
   function drawScene(stamp) {
     motionFrame = 0;
     if (!root.isConnected || !seen || document.hidden) return;
-    const dt = oldTime ? min(0.05, (stamp - oldTime) / 1000) : 0.016;
+    // A paused demo can still repaint for user input without advancing its clock.
+    const dt = halted ? 0 : oldTime ? min(0.05, (stamp - oldTime) / 1000) : 0.016;
     if (!dirty && oldTime && stamp - oldTime < 25) {
       motionFrame = frame(drawScene);
       return;
     }
     oldTime = stamp;
     dirty = false;
-    let again = false;
-    if (!halted) time += dt;
-    if (current === 0) {
-      stepJourney(dt);
-      if (goal !== null) again = true;
-    }
+    time += dt;
+    if (current === 0) stepJourney(dt);
     if (current === 1) {
       const a = topMode ? 1 : 0;
       homeTop += (a - homeTop) * (reduce ? 1 : 1 - Math.exp(-dt * 6));
       homeYaw = (homeAngle + (held ? 0 : 0.12 * sin(time * 0.66))) * (1 - homeTop);
-      if (abs(a - homeTop) > 0.001) again = true;
       renderTo(apartment, renderHome);
     }
     if (current === 2 && printing) {
@@ -887,17 +891,17 @@ export default function projects({
         demos[2].classList.add("printed");
         printing = false;
         caption(2, "Print another ticket");
-      } else again = true;
+      }
     }
     if (current === 4) {
       if (!held && !halted) spin += dt * 0.19;
       const inc = shift * (reduce ? 1 : 1 - Math.exp(-dt * 6));
       spin += inc;
       shift -= inc;
-      if (abs(shift) > 0.001) again = true;
       renderTo(map, renderMap);
     }
-    if (again || (!halted && [0, 1, 4].includes(current))) motionFrame = frame(drawScene);
+    if (!halted && ([0, 1, 4].includes(current) || (current === 2 && printing)))
+      motionFrame = frame(drawScene);
   }
   function revealProjects() {
     seen = true;
@@ -920,19 +924,22 @@ export default function projects({
       return;
     }
     topMode = !topMode;
+    if (halted) homeTop = Number(topMode);
     caption(1, topMode ? "Back to 3D" : "Drag to turn · Floor plan");
     requestPaint();
   };
   demos[2].onclick = () => {
-    if (printing) return;
+    if (printing && !halted) return;
+    ticketStep = halted ? 1 : 0;
+    if (printing) return requestPaint();
     printing = 1;
-    ticketStep = 0;
     demos[2].classList.remove("printed");
     caption(2, "Printing…");
     requestPaint();
   };
   demos[3].onclick = () => {
-    let opened = demos[3].classList.toggle("unlocked");
+    const opened = demos[3].classList.toggle("unlocked");
+    if (halted) vaultTransitions().forEach((motion) => motion.finish());
     caption(3, opened ? "Close vault" : "Open vault");
   };
   demos[4].onclick = (e) => {
@@ -941,7 +948,8 @@ export default function projects({
       return;
     }
     route = (route + 1) % 18;
-    shift += 0.86;
+    if (halted) spin += 0.86;
+    else shift += 0.86;
     requestPaint();
   };
   for (let i of [1, 4]) {
@@ -957,7 +965,7 @@ export default function projects({
         angle: i === 1 ? homeAngle : spin,
         tilt: inclination,
       };
-      shift = 0;
+      if (i === 4) shift = 0;
     };
     el.onpointermove = (e) => {
       if (!held || held.id !== e.pointerId) return;
@@ -968,6 +976,7 @@ export default function projects({
       if (i === 1) {
         homeAngle = clamp(held.angle + dx * 0.005, 0.18, 1.29);
         topMode = false;
+        if (halted) homeTop = 0;
         caption(1, "Drag to turn · Floor plan");
       } else {
         spin = held.angle + dx * 0.011;

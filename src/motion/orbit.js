@@ -201,7 +201,7 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
     return st;
   }
   const files = [
-    ["App", "Select a module"],
+    ["App", "View experience"],
     ["Experience", "Roles & dates"],
     ["Research", "Paper & thesis"],
     ["Skills", "Explore my toolkit"],
@@ -433,7 +433,6 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
     selected = (i + 7) % 7;
     one(".file strong").textContent = files[selected][0] + ".jsx";
     one(".module-description").textContent = files[selected][1];
-    one(".file .arrow").toggleAttribute("hidden", !selected);
     one(".file").href = "#" + files[selected || 1][0].toLowerCase();
     model.refresh();
   }

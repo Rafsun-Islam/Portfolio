@@ -38,7 +38,7 @@ export default function Hero() {
               <a className="file" aria-live="polite" href="#experience">
                 <strong>App.jsx</strong>
                 <span className="module-caption">
-                  <span className="module-description">Explore the React components</span>
+                  <span className="module-description">View experience</span>
                   <Arrow direction="down" />
                 </span>
               </a>

@@ -1,27 +1,15 @@
 import { personal, roles } from "../data";
-import { useState } from "react";
 import useScene from "../motion/useScene";
 import terminal from "../motion/terminal";
 export default function About() {
   const section = useScene(terminal);
-  const [showTerminal, setShowTerminal] = useState(false);
   return (
     <section ref={section} id="about">
       <div className="viewport">
         <div className="band about">
           <div className="bio-grid">
-            <button
-              type="button"
-              className="terminal-toggle"
-              aria-controls="profile-terminal"
-              aria-expanded={showTerminal}
-              onClick={() => setShowTerminal(!showTerminal)}
-            >
-              <span aria-hidden="true">{showTerminal ? "←" : ">_"}</span>
-              {showTerminal ? "Profile" : "Terminal"}
-            </button>
             <div className="intro">
-              <div className="cap">05 / About</div>
+              <div className="cap">About</div>
               <h2>
                 About <i>me</i>
               </h2>

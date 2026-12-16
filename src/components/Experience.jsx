@@ -10,7 +10,7 @@ export default function Experience() {
       <div className="viewport">
         <div className="band experience">
           <div className="career-head">
-            <div className="cap">01 / Experience</div>
+              <div className="cap">Experience</div>
             <h2>
               Work &amp; <i>teaching</i>
             </h2>
