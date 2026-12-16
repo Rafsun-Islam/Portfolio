@@ -41,7 +41,7 @@ export default function Experience() {
             <button
               className="pass-handle"
               type="button"
-              aria-label="Drag the badge to swing it or tap for the next role"
+              aria-label="Drag left or tap for the next role. Drag right for the previous role."
             >
               <Badge />
             </button>
@@ -59,7 +59,7 @@ export default function Experience() {
                 >
                   <path d="M1 10H19M5 6L1 10 5 14M15 6L19 10 15 14" />
                 </svg>
-                Drag or tap the badge
+                Drag or tap to switch
               </span>
               <button
                 className="ex-motion"

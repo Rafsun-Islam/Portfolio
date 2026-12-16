@@ -82,7 +82,7 @@ export default function badge({ root, one, all, reduce, frame, listen, reveal, i
     one(".ex-year").textContent = b.dataset.year;
     handle.setAttribute(
       "aria-label",
-      role + " at " + org + ". Drag or activate for the next role.",
+      role + " at " + org + ". Drag left or activate for the next role. Drag right for the previous role.",
     );
     if (!reduce && !paused && i !== index) {
       speed = i > index ? 28 : -28;
@@ -102,13 +102,13 @@ export default function badge({ root, one, all, reduce, frame, listen, reveal, i
     if (e.button !== 0 || grab) return;
     handle.setPointerCapture(e.pointerId);
     dragged = false;
-    grab = { px: e.clientX, base: angle, at: e.timeStamp, id: e.pointerId };
+    grab = { px: e.clientX, py: e.clientY, base: angle, at: e.timeStamp, id: e.pointerId };
     speed = 0;
   };
   handle.onpointermove = (e) => {
     if (!grab || e.pointerId !== grab.id) return;
     const dx = e.clientX - grab.px;
-    if (abs(dx) > 4) dragged = true;
+    if (max(abs(dx), abs(e.clientY - grab.py)) > 6) dragged = true;
     if (!dragged) return;
     const next = clamp(grab.base - dx / (handle.offsetHeight * 0.014), -reach(), reach());
     speed = clamp(((next - angle) * 1000) / max(15, e.timeStamp - grab.at), -45, 45);
@@ -117,10 +117,21 @@ export default function badge({ root, one, all, reduce, frame, listen, reveal, i
     grab.at = e.timeStamp;
     drawBadge();
   };
+  function step(direction) {
+    changeRole((index + direction + positions.length) % positions.length);
+  }
   function release(e) {
     if (!grab || e.pointerId !== grab.id) return;
+    const dx = e.clientX - grab.px;
+    const dy = e.clientY - grab.py;
+    const threshold = clamp(handle.offsetWidth * 0.12, 18, 40);
     if (e.timeStamp - grab.at > 70) speed = 0;
     grab = null;
+    // Commit once on release. A cancelled touch may be a vertical page swipe.
+    if (e.type === "pointerup" && abs(dx) >= threshold && abs(dx) > abs(dy)) {
+      dragged = true;
+      step(dx < 0 ? 1 : -1);
+    }
     if (reduce && paused) {
       angle = 0;
       skew = 0;
@@ -131,7 +142,7 @@ export default function badge({ root, one, all, reduce, frame, listen, reveal, i
   }
   handle.onpointerup = handle.onpointercancel = handle.onlostpointercapture = release;
   handle.onclick = (e) => {
-    if (!dragged || e.detail === 0) changeRole((index + 1) % 3);
+    if (!dragged || e.detail === 0) step(1);
     dragged = false;
   };
   drawBadge();

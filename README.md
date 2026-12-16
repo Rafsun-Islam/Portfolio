@@ -14,7 +14,7 @@ Start with [React Orbit](https://rafsunislamtaskin.live/#home). Drag to rotate t
 
 | Section | What to try |
 | --- | --- |
-| [Experience](https://rafsunislamtaskin.live/#experience) | Tap the ID badge to cycle through my engineering role at Godoc Limited and my graduate and undergraduate teaching roles at East West University. |
+| [Experience](https://rafsunislamtaskin.live/#experience) | Drag the ID badge left or tap it for the next role. Drag right for the previous role. |
 | [Projects](https://rafsunislamtaskin.live/#projects) | Switch between five interactive demos and open **Project details** to see what I built. |
 | [Skills](https://rafsunislamtaskin.live/#skills) | Press a key or turn the dial to explore 16 technologies and concepts. Follow the links to related projects or research. |
 | [Research](https://rafsunislamtaskin.live/#research) | Open a book to read a summary of my review article or undergraduate thesis. |
