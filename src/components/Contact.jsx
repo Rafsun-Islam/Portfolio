@@ -111,7 +111,7 @@ export default function Contact() {
               Back to top <Arrow direction="up" />
             </a>
             <div className="credits">
-              © {new Date().getFullYear()} {personal.name}
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {personal.name}
             </div>
           </footer>
         </div>

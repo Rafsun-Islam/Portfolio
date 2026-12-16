@@ -1,6 +1,6 @@
 #root .portfolio {
   position: relative;
-  --nm-h: 74px;
+  --nm-h: clamp(68px, 7.7vw, 98px);
   isolation: isolate;
 }
 #root .nm-shell {
@@ -162,6 +162,10 @@
   display: none;
 }
 @container (max-width:790px) {
+  /* Keep the inline links out of the first paint until the drawer takes them. */
+  #root .nm-shell .nm-row > #rt-nav {
+    display: none;
+  }
   #root .nm-shell .nm-row {
     margin: 0 5.8cqw;
     display: flex;

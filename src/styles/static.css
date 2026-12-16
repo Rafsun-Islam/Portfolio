@@ -1,0 +1,61 @@
+/* The built HTML is readable without the animation and event handlers. */
+#root .portfolio :is(
+  .nm-toggle, .nm-line, .orbit .model, .orbit .info, .motion, .ex-stage,
+  .browse, .scene-tile, .scope-btn, .project-list, .instrument, .shelf,
+  .pub-actions button, .transport, .prompt, .contact button, .letterspace,
+  .position svg, .sk-row svg
+),
+#root .pub .pick-paper::after {
+  display: none;
+}
+#root .portfolio :is(.orbit, .orbit footer, .experience, .projects .case,
+  .desk, .library-body, .pub-info, .mail-grid) {
+  display: block !important;
+  height: auto;
+  min-height: 0;
+}
+#root .portfolio .orbit footer {
+  margin-top: 24px;
+}
+#root .orbit .row {
+  margin-inline: auto;
+}
+#root .portfolio .experience {
+  padding-inline: 6%;
+  padding-bottom: 32px;
+}
+#root .projects .case + .case {
+  border-top: 1px solid var(--rule);
+}
+#root .portfolio .case-scope {
+  display: grid !important;
+}
+#root button {
+  pointer-events: none;
+}
+@container (max-width: 790px) {
+  #root .nm-shell .nm-row {
+    flex-wrap: wrap;
+    padding-top: 8px;
+    gap: 0;
+  }
+  #root .nm-shell .nm-row > #rt-nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 0;
+  }
+  #root .nm-row > #rt-nav a {
+    flex: none;
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  #root .nm-row > #rt-nav a svg,
+  #root .nm-row > #rt-nav a::after {
+    display: none;
+  }
+  #root .portfolio {
+    --nm-h: 104px;
+  }
+}

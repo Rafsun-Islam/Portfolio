@@ -1,7 +1,21 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/favicon.avif",
+      "destination": "/favicon-192.png",
+      "permanent": true
+    },
+    {
+      "source": "/og-image.webp",
+      "destination": "/og-image.png",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/projects",
       "destination": "/index.html"
     }
   ]

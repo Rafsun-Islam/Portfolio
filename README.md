@@ -72,11 +72,11 @@ npm run build
 npm run preview
 ```
 
-The build generates `dist/`, which Git ignores. The preview command serves that build locally.
+The build renders all seven sections to `dist/index.html`. React adds the interactive controls in the browser. Git ignores `dist/`, and the preview command serves that build locally.
 
 On Vercel, use `npm run build` as the build command and `dist` as the output directory. Set `VITE_WEB3FORMS_ACCESS_KEY` for each environment that should send messages and redeploy after changing it.
 
-[vercel.json](./vercel.json) rewrites requests to `index.html`. [App.jsx](./src/App.jsx) handles section links and keeps the existing [`/projects`](https://rafsunislamtaskin.live/projects) URL working by scrolling to the showcase.
+[vercel.json](./vercel.json) redirects the old favicon and social image URLs to their PNG replacements. It rewrites [`/projects`](https://rafsunislamtaskin.live/projects) to `index.html`, where [App.jsx](./src/App.jsx) scrolls to the showcase. The [sitemap](./public/sitemap.xml) lists only the canonical homepage. Update its `lastmod` date when the page content changes substantially.
 
 ## Maintaining the site
 
