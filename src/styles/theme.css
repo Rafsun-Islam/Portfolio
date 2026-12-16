@@ -288,7 +288,6 @@
   background: var(--bg);
   color: var(--fg);
   padding: 7.5cqw 5.35cqw;
-  border-top: 1px solid var(--rule);
   font:
     400 clamp(14px, 1.58cqw, 21px)/1.55 Arial,
     sans-serif;

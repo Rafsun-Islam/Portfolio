@@ -1,13 +1,25 @@
 import { personal, roles } from "../data";
+import { useState } from "react";
 import useScene from "../motion/useScene";
 import terminal from "../motion/terminal";
 export default function About() {
   const section = useScene(terminal);
+  const [showTerminal, setShowTerminal] = useState(false);
   return (
     <section ref={section} id="about">
       <div className="viewport">
         <div className="band about">
           <div className="bio-grid">
+            <button
+              type="button"
+              className="terminal-toggle"
+              aria-controls="profile-terminal"
+              aria-expanded={showTerminal}
+              onClick={() => setShowTerminal(!showTerminal)}
+            >
+              <span aria-hidden="true">{showTerminal ? "←" : ">_"}</span>
+              {showTerminal ? "Profile" : "Terminal"}
+            </button>
             <div className="intro">
               <div className="cap">05 / About</div>
               <h2>
@@ -21,27 +33,29 @@ export default function About() {
                 At East West University, I taught as an undergraduate and graduate assistant. My
                 thesis explored how deep learning can turn medical images into radiology reports.
               </p>
-              <div className="degree current-degree">
-                <div className="meta">
-                  BRAC University &nbsp;/&nbsp; <span>Oct 2026 – Ongoing</span>
+              <div className="education">
+                <div className="degree current-degree">
+                  <div className="meta">
+                    BRAC University &nbsp;/&nbsp; <span>Oct 2026 – Ongoing</span>
+                  </div>
+                  <h3>M.Sc. in Computer Science and Engineering</h3>
                 </div>
-                <h3>M.Sc. in Computer Science and Engineering</h3>
+                <div className="degree">
+                  <div className="meta">East West University &nbsp;/&nbsp; 2025</div>
+                  <h3>B.Sc. in Computer Science and Engineering</h3>
+                  <p>Summa Cum Laude · CGPA 3.91 / 4.00</p>
+                </div>
+                <details>
+                  <summary>Scholarships</summary>
+                  <p>
+                    Dean’s Scholarship · Fall 2022 and Fall 2024
+                    <br />
+                    Merit Scholarship · Fall 2023
+                  </p>
+                </details>
               </div>
-              <div className="degree">
-                <div className="meta">East West University &nbsp;/&nbsp; 2025</div>
-                <h3>B.Sc. in Computer Science and Engineering</h3>
-                <p>Summa Cum Laude · CGPA 3.91 / 4.00</p>
-              </div>
-              <details>
-                <summary>Scholarships</summary>
-                <p>
-                  Dean’s Scholarship · Fall 2022 and Fall 2024
-                  <br />
-                  Merit Scholarship · Fall 2023
-                </p>
-              </details>
             </div>
-            <div className="term" aria-label="Rafsun’s interactive profile terminal">
+            <div id="profile-terminal" className="term" aria-label="Rafsun’s interactive profile terminal">
               <div className="termbar">
                 <span className="lights" aria-hidden="true">
                   <b></b>

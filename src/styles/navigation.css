@@ -1,6 +1,11 @@
+html {
+  --nm-h: clamp(68px, min(7.7vw, 10svh), 98px);
+  scroll-padding-top: var(--nm-h);
+  scroll-snap-type: y mandatory;
+}
 #root .portfolio {
   position: relative;
-  --nm-h: clamp(68px, 7.7vw, 98px);
+  --page: calc(100dvh - var(--nm-h));
   isolation: isolate;
 }
 #root .nm-shell {
@@ -43,7 +48,7 @@
 #root .nm-shell .nm-row {
   position: relative;
   margin-inline: 5.35cqw;
-  min-height: clamp(68px, 7.7cqw, 98px);
+  min-height: clamp(68px, min(7.7cqw, 10svh), 98px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -141,13 +146,23 @@
 #root #home .orbit {
   margin-top: calc(0px - var(--nm-h));
 }
-#root main > section:not(#home),
-#root .portfolio :is(.band.projects, .band.research) {
-  scroll-margin-top: var(--nm-h);
+#root main > section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
-#root main > section:not(#home) .band {
+#root main > section:not(#home) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: var(--page);
   border-top: 1px solid var(--rule);
+}
+#root #experience {
+  background: #18191c;
+}
+#root #skills {
+  background: var(--alt);
 }
 #root .nm-shell.nm-stuck {
   box-shadow: 0 6px 19px #0003;

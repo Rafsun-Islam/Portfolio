@@ -20,8 +20,7 @@ export default function contact({ one, all, reduce, reveal }) {
     if (open) {
       nameInput.focus({ preventScroll: true });
       // The form scales as it opens. Its wrapper already has the final dimensions.
-      const offset = parseFloat(getComputedStyle(letterspace).scrollMarginTop);
-      reveal(letterspace, letterspace.offsetHeight + offset > innerHeight ? "start" : "center");
+      reveal(letterspace);
     } else back.focus({ preventScroll: true });
   }
   start.onclick = () => compose(editor.hidden, start);

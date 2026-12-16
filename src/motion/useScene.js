@@ -19,9 +19,11 @@ export default function useScene(setup) {
       one: (selector) => root.querySelector(selector),
       all: (selector) => Array.from(root.querySelectorAll(selector)),
       reduce,
-      reveal(element, block = "center") {
+      reveal(element, block) {
         const { top, bottom } = element.getBoundingClientRect();
-        const offset = parseFloat(getComputedStyle(element).scrollMarginTop);
+        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+          parseFloat(getComputedStyle(element).scrollMarginTop);
+        block ??= element.offsetHeight + offset > innerHeight ? "start" : "center";
         if (top < offset || bottom > innerHeight)
           element.scrollIntoView({ block, behavior: reduce ? "instant" : "smooth" });
       },

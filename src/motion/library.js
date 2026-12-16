@@ -1,4 +1,4 @@
-export default function library({ one, all, reduce, reveal }) {
+export default function library({ one, all, reduce, reveal, listen }) {
   const library = one(".research"),
     book = one(".volume"),
     tabs = all(".pick-paper"),
@@ -28,11 +28,11 @@ export default function library({ one, all, reduce, reveal }) {
       (value ? "Close " : "Open ") + (selected ? "thesis" : "review") + " summary",
     );
   }
-  function choose(i) {
+  function choose(i, expanded = true) {
     selected = i;
     tabs.forEach((b, j) => {
-      b.setAttribute("aria-expanded", String(i === j));
-      one("#" + b.getAttribute("aria-controls")).hidden = i !== j;
+      b.setAttribute("aria-expanded", String(expanded && i === j));
+      one("#" + b.getAttribute("aria-controls")).hidden = !expanded || i !== j;
       editions[j].hidden = i !== j;
     });
     openBook(false);
@@ -103,7 +103,11 @@ export default function library({ one, all, reduce, reveal }) {
       copyTimer = setTimeout(() => (msg.textContent = ""), 2200);
     }
   };
-  choose(0);
+  const compact = matchMedia("(max-width: 715px) and (max-height: 850px), (max-height: 520px)");
+  choose(0, !compact.matches);
+  listen(compact, "change", () => {
+    if (!opened) choose(selected, !compact.matches);
+  });
   pauseArt();
   return () => clearTimeout(copyTimer);
 }

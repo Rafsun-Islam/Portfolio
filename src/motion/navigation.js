@@ -53,7 +53,7 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
     }
     drawer.classList.toggle("md-short", innerHeight < 570);
     drawer.classList.toggle("md-flat", innerHeight < 472);
-    root.parentElement.style.setProperty("--nm-h", root.offsetHeight + "px");
+    document.documentElement.style.setProperty("--nm-h", root.offsetHeight + "px");
     update();
   }
   menu.onclick = () => toggle(true);
@@ -109,6 +109,67 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
   }
   for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
     listen(drawer, event, release);
+
+  // Short gestures can fall back to the current CSS snap point. Only advance
+  // from an edge so expanded sections still scroll through all their content.
+  function adjacent(direction) {
+    const rect = sections[active].getBoundingClientRect();
+    const edge = direction > 0 ? rect.bottom - innerHeight : rect.top - root.offsetHeight;
+    return Math.abs(edge) <= 2 ? sections[active + direction] : null;
+  }
+  function advance(target, direction) {
+    target.scrollIntoView({ block: direction > 0 ? "start" : "end" });
+  }
+  function nativeScroll(e) {
+    return (
+      opened || e.defaultPrevented || window.visualViewport?.scale > 1 ||
+      e.target.closest?.("textarea, .sk-dial")
+    );
+  }
+
+  const threshold = 32;
+  let distance = 0, lastWheel = 0, snapStarted = -Infinity;
+  function onWheel(e) {
+    if (
+      nativeScroll(e) || e.ctrlKey || e.metaKey || e.shiftKey ||
+      Math.abs(e.deltaX) >= Math.abs(e.deltaY) || !e.cancelable
+    ) return;
+    const direction = Math.sign(e.deltaY);
+    const delta = e.deltaMode === 0 ? e.deltaY : direction * threshold;
+    const gap = e.timeStamp - lastWheel;
+    lastWheel = e.timeStamp;
+    const elapsed = e.timeStamp - snapStarted;
+    if (gap > 250 || direction !== Math.sign(distance)) distance = 0;
+    // Ignore the fading tail of a trackpad swipe, but let sustained wheel input continue.
+    if (elapsed < 480 || (Math.abs(distance) >= threshold && Math.abs(delta) < threshold)) {
+      e.preventDefault();
+      return;
+    }
+    const target = adjacent(direction);
+    if (!target) return;
+    e.preventDefault();
+    distance += delta;
+    if (Math.abs(distance) < threshold) return;
+    snapStarted = e.timeStamp;
+    advance(target, direction);
+  }
+  listen(window, "wheel", onWheel, { passive: false });
+
+  let swipe;
+  listen(window, "touchstart", (e) => {
+    swipe = null;
+    if (nativeScroll(e) || e.touches.length !== 1) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    swipe = { x, y, next: adjacent(1), previous: adjacent(-1) };
+  }, { passive: true });
+  listen(window, "touchend", (e) => {
+    if (!swipe || e.touches.length || nativeScroll(e)) return;
+    const { clientX, clientY } = e.changedTouches[0];
+    const dy = swipe.y - clientY;
+    const target = dy > 0 ? swipe.next : swipe.previous;
+    if (target && Math.abs(dy) > Math.max(48, Math.abs(swipe.x - clientX)))
+      advance(target, Math.sign(dy));
+  }, { passive: true });
   listen(
     window,
     "scroll",
@@ -124,6 +185,7 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
   resizes(resize).observe(root);
   resize();
   return () => {
+    document.documentElement.style.removeProperty("--nm-h");
     toggle(false, false);
     if (compact) row.append(nav);
   };

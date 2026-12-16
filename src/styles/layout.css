@@ -10,9 +10,6 @@
   overflow-y: auto;
   touch-action: pan-y;
 }
-#home {
-  scroll-margin-top: var(--nm-h);
-}
 
 #root .contact .mail-status {
   padding: 0 1.4em 1.2em;
@@ -45,7 +42,7 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 12px;
-  height: clamp(595px, min(68cqw, 100svh), 880px);
+  height: 100dvh;
   padding: calc(var(--nm-h) + clamp(20px, 3.5svh, 37px)) var(--s) clamp(20px, 3svh, 36px);
 }
 #root .orbit .banner,
@@ -71,7 +68,7 @@
 @container (max-width: 650px) {
   #root .e3.orbit {
     height: auto;
-    min-height: min(100svh, 752px);
+    min-height: 100dvh;
     grid-template-rows: auto minmax(210px, 1fr) auto;
     gap: clamp(6px, 1.4svh, 12px);
     padding-block: calc(var(--nm-h) + clamp(10px, 2svh, 20px)) clamp(12px, 2.5svh, 24px);
@@ -90,7 +87,7 @@
   }
 }
 @media (orientation: landscape) and (min-width: 520px) and (max-height: 500px) {
-  #root .portfolio {
+  html {
     --nm-h: 56px;
   }
   #root .nm-shell .nm-row {
@@ -102,7 +99,7 @@
   #root .e3.orbit {
     grid-template-columns: 40% minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    height: max(320px, 100svh);
+    height: max(320px, 100dvh);
     min-height: 0;
     gap: 6px 12px;
     padding-block: calc(var(--nm-h) + 6px) 10px;
@@ -149,30 +146,14 @@
     width: auto;
     flex: 1;
   }
-  #root .experience .pass-handle {
-    height: min(83%, max(310px, 91svh));
-  }
-  #root .ex-stage {
-    height: clamp(382px, 110svh, 490px);
-  }
-  #root .projects .scene-tile {
-    width: min(100%, clamp(284px, 82svh, 410px));
-    justify-self: center;
-  }
   #root .projects .gd-steps button {
     font-size: clamp(11px, 3.1svh, 13px);
   }
   #root .desk .instrument {
-    width: min(100%, clamp(244px, 69svh, 340px));
     justify-self: center;
   }
   #root .desk .device {
-    width: 85%;
-    left: 7.5%;
     transform: rotateX(16deg) rotateZ(-5deg);
-  }
-  #root .desk .pad-stage {
-    height: 124cqw;
   }
   #root .desk .sk-panel {
     grid-template-columns: max(46px, 15cqw) minmax(0, 1fr) max(46px, 15cqw);
@@ -183,9 +164,5 @@
   }
   #root .desk .sk-display span {
     display: none;
-  }
-  #root .shelf {
-    width: min(100%, 94svh);
-    justify-self: center;
   }
 }

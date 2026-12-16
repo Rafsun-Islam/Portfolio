@@ -269,12 +269,7 @@
     font-size: 17px;
   }
   #root .position-head {
-    flex-direction: column;
     gap: 3px;
-  }
-  #root .position svg {
-    bottom: auto;
-    top: 20px;
   }
   #root .ex-stage {
     height: 416px;

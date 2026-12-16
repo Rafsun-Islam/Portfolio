@@ -33,7 +33,7 @@
 #root button {
   pointer-events: none;
 }
-@container (max-width: 790px) {
+@media (max-width: 790px) {
   #root .nm-shell .nm-row {
     flex-wrap: wrap;
     padding-top: 8px;
@@ -55,7 +55,7 @@
   #root .nm-row > #rt-nav a::after {
     display: none;
   }
-  #root .portfolio {
+  html {
     --nm-h: 104px;
   }
 }
