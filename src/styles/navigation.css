@@ -230,7 +230,7 @@ html {
   #root .nm-toggle i:after {
     transform: translateY(4px);
   }
-  #root .nm-shell .md-layer {
+  #root .nm-shell .md-layer:where(:not([hidden])) {
     display: block;
     position: absolute;
     inset: 0 0 auto;

@@ -3,6 +3,7 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
   const row = one(".nm-row");
   const menu = one(".nm-toggle");
   const close = one(".md-dismiss");
+  const layer = one(".md-layer");
   const drawer = one(".md-drawer");
   const tail = one(".md-tail");
   const nav = one("nav");
@@ -35,6 +36,11 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
     underline(links[active]);
   }
   function toggle(show, restore = true) {
+    if (show && layer.hidden) {
+      // Establish the closed position before starting the first slide-in.
+      layer.hidden = false;
+      drawer.getBoundingClientRect();
+    }
     opened = show;
     root.classList.toggle("nm-open", opened);
     document.documentElement.classList.toggle("menu-open", opened);

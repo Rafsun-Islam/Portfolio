@@ -145,7 +145,7 @@ export default function Navbar() {
           <i className="nm-line" aria-hidden="true"></i>
         </nav>
       </div>
-      <div className="md-layer">
+      <div className="md-layer" hidden>
         <div className="md-shade" aria-hidden="true"></div>
         <div
           role="dialog"
