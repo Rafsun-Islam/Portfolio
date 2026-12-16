@@ -162,7 +162,7 @@ export default function keypad({ root, one, all, reduce, listen, reveal, interse
     } else document.querySelectorAll(".select-work")[n].click();
     document
       .querySelector(research ? "#research" : "#projects")
-      .scrollIntoView({ block: "start", behavior: reduce ? "instant" : "smooth" });
+      .scrollIntoView({ block: "start" });
   };
   const line = one("#sk-example");
   line.onpointerenter = line.onfocusin = () => {

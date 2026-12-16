@@ -1,7 +1,11 @@
 html {
   --nm-h: clamp(68px, min(7.7vw, 10svh), 98px);
   scroll-padding-top: var(--nm-h);
-  scroll-snap-type: y mandatory;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.nav-scroll {
+    scroll-behavior: smooth;
+  }
 }
 #root .portfolio {
   position: relative;
@@ -145,10 +149,6 @@ html {
 }
 #root #home .orbit {
   margin-top: calc(0px - var(--nm-h));
-}
-#root main > section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 #root main > section:not(#home) {

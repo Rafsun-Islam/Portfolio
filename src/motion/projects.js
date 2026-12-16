@@ -45,7 +45,7 @@ export default function projects({
     if (scroll && innerHeight <= 500)
       reveal(cards[current].querySelector(".scene-tile"));
     else if (scroll && area.clientWidth <= 715)
-      root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      root.scrollIntoView({ block: "start" });
   }
   picks.forEach((b, i) => (b.onclick = () => showProject(i, true)));
   all(".browse button").forEach((b, i) => (b.onclick = () => showProject(current + (i ? 1 : -1))));

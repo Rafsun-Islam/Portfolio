@@ -25,7 +25,7 @@ export default function useScene(setup) {
           parseFloat(getComputedStyle(element).scrollMarginTop);
         block ??= element.offsetHeight + offset > innerHeight ? "start" : "center";
         if (top < offset || bottom > innerHeight)
-          element.scrollIntoView({ block, behavior: reduce ? "instant" : "smooth" });
+          element.scrollIntoView({ block });
       },
       clamp: (n, min, max) => Math.min(max, Math.max(min, n)),
       intersections: (...args) => track(new IntersectionObserver(...args)),
