@@ -23,9 +23,10 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
     pending = false;
     const edge = root.offsetHeight + Math.min(innerHeight * 0.28, 200);
     const atEnd = document.documentElement.scrollHeight - innerHeight - scrollY < 3;
-    const next = atEnd
-      ? links.length - 1
-      : Math.max(0, sections.findLastIndex((section) => section.getBoundingClientRect().top <= edge));
+    let next = links.length - 1;
+    if (!atEnd) {
+      while (next > 0 && sections[next].getBoundingClientRect().top > edge) next--;
+    }
     root.classList.toggle("nm-stuck", window.scrollY > 1);
     if (!resized && next === active) return;
     active = next;

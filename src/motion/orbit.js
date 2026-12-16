@@ -107,15 +107,20 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
       ellipse(0, 0, 1, 1, gr);
       g.restore();
     };
-    function rr(x, y, W, H, r, c, s, l = 1) {
+    function roundedPath(x, y, W, H, r) {
       const p = new Path2D();
-      p.roundRect(x, y, W, H, r);
+      if (p.roundRect) p.roundRect(x, y, W, H, r);
+      else p.rect(x, y, W, H);
+      return p;
+    }
+    function rr(x, y, W, H, r, c, s, l = 1) {
+      const p = roundedPath(x, y, W, H, r);
       fill(p, c, s, l);
       return p;
     }
     function update() {
       pending = 0;
-      if (!canvas.clientWidth) return;
+      if (!canvas.clientWidth || !canvas.clientHeight || !g || g.isContextLost?.()) return;
       const da = st.a + hover - st.yaw,
         db = st.b + tilt - st.pitch;
       const easing = reduce ? 1 : 0.225;
@@ -134,7 +139,8 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
       st.hits = [];
       g.lineCap = "round";
       g.lineJoin = "round";
-      build({ g, st, fill, grad, line, glow, ellipse, rr, h });
+      build({ g, st, fill, grad, line, glow, ellipse, rr, roundedPath, h });
+      if (!canvas.hasAttribute("data-painted")) canvas.setAttribute("data-painted", "");
       if (!reduce && abs(da) + abs(db) > 0.001) refresh();
     }
     function refresh() {
@@ -144,19 +150,24 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
     st.canvas = canvas;
     const locate = (e) => {
       const b = canvas.getBoundingClientRect();
+      if (!h || !b.width || !b.height) return null;
       return [((e.clientX - b.left) / b.width) * w, ((e.clientY - b.top) / b.height) * h];
     };
     canvas.onpointerdown = (e) => {
       if (!e.isPrimary || e.button !== 0) return;
+      const point = locate(e);
+      if (!point) return;
       st.held = true;
       canvas.setPointerCapture(e.pointerId);
-      start = [...locate(e), st.yaw, st.pitch];
+      start = [...point, st.yaw, st.pitch];
       drag = false;
       hover = tilt = 0;
     };
     canvas.onpointermove = (e) => {
       if (!e.isPrimary) return;
-      const [x, y] = locate(e);
+      const point = locate(e);
+      if (!point) return;
+      const [x, y] = point;
       if (!start) {
         if (!reduce && e.pointerType === "mouse") {
           hover = (x - 250) * 0.00048;
@@ -179,24 +190,27 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
       hover = tilt = 0;
       refresh();
     };
-    canvas.onpointercancel = () => {
+    canvas.onpointercancel = canvas.onlostpointercapture = () => {
       st.held = false;
       start = null;
     };
     canvas.onpointerup = (e) => {
       st.held = false;
       if (!start) return;
-      const [x, y] = locate(e);
-      if (!drag) {
+      start = null;
+      const point = locate(e);
+      if (!drag && point) {
+        const [x, y] = point;
         const hit = st.hits
           .slice()
           .reverse()
           .find(([p]) => g.isPointInPath(p, x * d, y * d));
         if (st.tap) st.tap(hit?.[1], x, y);
       }
-      start = null;
       refresh();
     };
+    listen(canvas, "contextlost", () => canvas.removeAttribute("data-painted"));
+    listen(canvas, "contextrestored", refresh);
     resizes(refresh).observe(canvas);
     refresh();
     return st;
@@ -225,7 +239,7 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
     -0.24,
     0.54,
     [-32, 32, 0.35, 1.06],
-    ({ g, st, fill, grad, line, glow, ellipse, rr, h }) => {
+    ({ g, st, fill, grad, line, glow, ellipse, rr, roundedPath, h }) => {
       const tiny = st.canvas.clientWidth < 560,
         T = st.time,
         cx = 250,
@@ -309,9 +323,8 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
           : 0.65 + 0.16 * sin(0.75 * T + n.a);
         const slope = center ? 0.59 : 0.68;
         const box = (yy, color, edge, inset = 0) => {
-          const p = new Path2D(),
-            r = new Path2D();
-          r.roundRect(-w * 0.5 + inset, -w * 0.5 + inset, w - 2 * inset, w - 2 * inset, w * 0.18);
+          const p = new Path2D();
+          const r = roundedPath(-w * 0.5 + inset, -w * 0.5 + inset, w - 2 * inset, w - 2 * inset, w * 0.18);
           p.addPath(
             r,
             new DOMMatrix([cos(spin), sin(spin) * slope, -sin(spin), cos(spin) * slope, x, yy]),
@@ -476,9 +489,14 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
     paused = !paused;
     sync();
   };
-  listen(document, "visibilitychange", sync);
-  intersections(([e]) => {
-    visible = e.isIntersecting;
+  function resume() {
+    if (!document.hidden) model.refresh();
+    sync();
+  }
+  listen(document, "visibilitychange", resume);
+  listen(window, "pageshow", resume);
+  intersections((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
     sync();
   }).observe(model.canvas);
   sync();

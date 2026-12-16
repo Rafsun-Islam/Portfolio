@@ -20,7 +20,8 @@ export default function projects({
   let current = 0,
     halted = reduce;
   function vaultTransitions() {
-    return demos[3].getAnimations({ subtree: true }).filter((a) => "transitionProperty" in a);
+    const motions = demos[3].getAnimations?.({ subtree: true }) ?? [];
+    return motions.filter((a) => "transitionProperty" in a);
   }
   function updateMotion() {
     area.classList.toggle("stopped", halted);
@@ -69,6 +70,7 @@ export default function projects({
     tile.onpointermove = (e) => {
       if (halted || reduce || e.pointerType !== "mouse") return;
       const r = tile.getBoundingClientRect();
+      if (!r.width || !r.height) return;
       tile.style.setProperty("--tx", (0.5 - (e.clientY - r.top) / r.height) * 14 + "deg");
       tile.style.setProperty("--ty", ((e.clientX - r.left) / r.width - 0.5) * 21 + "deg");
     };
@@ -424,7 +426,7 @@ export default function projects({
     if (!motionFrame && seen && !document.hidden) motionFrame = frame(drawScene);
   }
   function renderTo(canvas, draw) {
-    if (!canvas.clientWidth) return;
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
     const W = Math.max(
       875,
       Math.round(canvas.clientWidth * Math.min(2.5, Math.max(2, devicePixelRatio))),
@@ -434,6 +436,7 @@ export default function projects({
       canvas.height = Math.round((W * 410) / 544);
     }
     const g = canvas.getContext("2d");
+    if (!g || g.isContextLost?.()) return;
     g.setTransform(W / 544, 0, 0, W / 544, 0, 0);
     g.clearRect(0, 0, 544, 410);
     draw(g, time);
@@ -513,7 +516,8 @@ export default function projects({
     function roundBox(a, b, w, h, r, c) {
       g.fillStyle = c;
       g.beginPath();
-      g.roundRect(a, b, w, h, r);
+      if (g.roundRect) g.roundRect(a, b, w, h, r);
+      else g.rect(a, b, w, h);
       g.fill();
     }
     function el(a, b, w, h, c) {
@@ -916,7 +920,14 @@ export default function projects({
     if (seen) revealProjects();
   }).observe(area);
   resizes(requestPaint).observe(area);
-  listen(document, "visibilitychange", requestPaint);
+  for (const canvas of [journey, apartment, map]) {
+    listen(canvas, "contextrestored", requestPaint);
+  }
+  listen(document, "visibilitychange", () => {
+    if (document.hidden) held = null;
+    else requestPaint();
+  });
+  listen(window, "pageshow", requestPaint);
   demos[0].onclick = () => setJourney((stageNow + 1) % 3);
   demos[1].onclick = (e) => {
     if (moved && e.detail !== 0) {
@@ -988,7 +999,8 @@ export default function projects({
     el.onpointerup =
       el.onpointercancel =
       el.onlostpointercapture =
-        () => {
+        (e) => {
+          if (held?.id !== e.pointerId || (e.type === "lostpointercapture" && e.target !== el)) return;
           held = null;
           requestPaint();
         };

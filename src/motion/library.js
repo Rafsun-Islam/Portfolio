@@ -71,6 +71,7 @@ export default function library({ one, all, reduce, reveal, listen }) {
   book.onpointermove = (e) => {
     if (reduce || opened || resting || e.pointerType !== "mouse") return;
     const r = book.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     book.style.setProperty("--yaw", ((e.clientX - r.left) / r.width - 0.5) * 42 + "deg");
     book.style.setProperty("--pitch", (0.5 - (e.clientY - r.top) / r.height) * 24 + "deg");
   };

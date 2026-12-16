@@ -99,8 +99,8 @@ export default function terminal({ root, one, all, reduce, listen, intersections
     } else schedule();
   }
   const observer = intersections(
-    ([entry]) => {
-      inView = entry.isIntersecting;
+    (entries) => {
+      inView = entries[entries.length - 1].isIntersecting;
       if (inView) enter();
       else schedule();
     },
@@ -112,6 +112,7 @@ export default function terminal({ root, one, all, reduce, listen, intersections
     if (scholarships.open) reveal(scholarships, "nearest");
   });
   listen(document, "visibilitychange", schedule);
+  listen(window, "pageshow", schedule);
   pause.onclick = () => {
     paused = !paused;
     controls();

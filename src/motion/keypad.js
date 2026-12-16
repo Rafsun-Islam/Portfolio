@@ -55,7 +55,7 @@ export default function keypad({ root, one, all, reduce, listen, reveal, interse
     });
     heads.forEach((b, j) => b.setAttribute("aria-pressed", String(category === j)));
     if (animate && !reduce) {
-      keys[i].firstElementChild.animate(
+      keys[i].firstElementChild.animate?.(
         [
           { transform: "translateY(-.7cqw)" },
           { transform: "translateY(1.22cqw)", offset: 0.36 },
@@ -66,7 +66,7 @@ export default function keypad({ root, one, all, reduce, listen, reveal, interse
       );
       angle += step * 22.5;
       dial.style.setProperty("--dial", angle + "deg");
-      displayKey.animate(
+      displayKey.animate?.(
         [
           { opacity: 0.1, transform: "translateY(12%)" },
           { opacity: 1, transform: "none" },
@@ -146,7 +146,8 @@ export default function keypad({ root, one, all, reduce, listen, reveal, interse
   dial.onpointercancel =
     dial.onpointerup =
     dial.onlostpointercapture =
-      () => {
+      (e) => {
+        if (drag?.id !== e.pointerId || (e.type === "lostpointercapture" && e.target !== dial)) return;
         drag = null;
       };
   dial.onclick = (e) => {
@@ -177,8 +178,9 @@ export default function keypad({ root, one, all, reduce, listen, reveal, interse
   if (!reduce) {
     stage.onpointermove = (e) => {
       if (e.pointerType !== "mouse") return;
-      const r = stage.getBoundingClientRect(),
-        x = (e.clientX - r.left) / r.width - 0.5,
+      const r = stage.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const x = (e.clientX - r.left) / r.width - 0.5,
         y = (e.clientY - r.top) / r.height - 0.5;
       unit.style.setProperty("--swivel", -4 + x * 9 + "deg");
       unit.style.setProperty("--lean", 22 - y * 8 + "deg");
@@ -189,12 +191,16 @@ export default function keypad({ root, one, all, reduce, listen, reveal, interse
     };
   }
   intersections(
-    ([entry]) => {
-      visible = entry.isIntersecting;
+    (entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
       watch();
     },
     { threshold: 0.15 },
   ).observe(pad);
-  listen(document, "visibilitychange", watch);
+  listen(document, "visibilitychange", () => {
+    if (document.hidden) drag = null;
+    watch();
+  });
+  listen(window, "pageshow", watch);
   return () => clearTimeout(tick);
 }

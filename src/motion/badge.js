@@ -53,13 +53,15 @@ export default function badge({ root, one, all, reduce, frame, listen, reveal, i
     stamp = 0;
     if (!raf && awake && !grab) raf = frame(tick);
   }
-  intersections(([e]) => {
-    awake = e.isIntersecting;
+  intersections((entries) => {
+    awake = entries[entries.length - 1].isIntersecting;
     if (awake) wake();
   }).observe(stage);
   listen(document, "visibilitychange", () => {
-    if (!document.hidden) wake();
+    if (document.hidden) grab = null;
+    else wake();
   });
+  listen(window, "pageshow", wake);
   function updatePause() {
     motion.classList.toggle("paused", paused);
     motion.setAttribute("aria-label", paused ? "Play badge animation" : "Pause badge animation");
@@ -106,7 +108,7 @@ export default function badge({ root, one, all, reduce, frame, listen, reveal, i
     speed = 0;
   };
   handle.onpointermove = (e) => {
-    if (!grab || e.pointerId !== grab.id) return;
+    if (!grab || e.pointerId !== grab.id || !handle.offsetHeight) return;
     const dx = e.clientX - grab.px;
     if (!dragged && e.pointerType === "touch" && abs(e.clientY - grab.py) >= abs(dx)) return;
     if (max(abs(dx), abs(e.clientY - grab.py)) > 6) dragged = true;
@@ -122,6 +124,7 @@ export default function badge({ root, one, all, reduce, frame, listen, reveal, i
     changeRole((index + direction + positions.length) % positions.length);
   }
   function release(e) {
+    if (e.type === "lostpointercapture" && e.target !== handle) return;
     if (!grab || e.pointerId !== grab.id) return;
     const dx = e.clientX - grab.px;
     const dy = e.clientY - grab.py;

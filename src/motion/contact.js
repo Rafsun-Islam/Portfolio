@@ -58,6 +58,7 @@ export default function contact({ one, all, reduce, reveal, resizes }) {
   art.onpointermove = (e) => {
     if (reduce || e.pointerType === "touch") return;
     const r = art.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     art.style.setProperty("--tiltx", (0.5 - (e.clientY - r.top) / r.height) * 15 + "deg");
     art.style.setProperty("--tilty", ((e.clientX - r.left) / r.width - 0.5) * 22 + "deg");
   };

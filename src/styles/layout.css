@@ -59,6 +59,15 @@
   min-height: 0;
   min-width: 0;
 }
+/* Keep a first frame visible while the prerendered page waits for JavaScript. */
+#root .orbit canvas:not([data-painted]) {
+  background: url("/orbit-desktop.webp") center / contain no-repeat;
+}
+@media (orientation: portrait) {
+  #root .orbit canvas:not([data-painted]) {
+    background-image: url("/orbit-mobile.webp");
+  }
+}
 @container (width > 650px) {
   #root .orbit h1 {
     line-height: 1.08;
