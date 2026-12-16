@@ -1,238 +1,189 @@
-import { useEffect, useState } from "react";
-import { navLinks, personal } from "../data";
-
-// Constants
-const SCROLL_THRESHOLD = 16;
-const MOBILE_BREAKPOINT = 1024;
-
+import Arrow from "./Arrow";
+import { personal } from "../data";
+import useScene from "../motion/useScene";
+import navigation from "../motion/navigation";
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > SCROLL_THRESHOLD);
-
-      const sections = navLinks
-        .map((link) => link.href.replace("#", ""))
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
-
-      const currentSection = sections.find((section) => {
-        const rect = section.getBoundingClientRect();
-        return rect.top <= 140 && rect.bottom >= 140;
-      });
-
-      if (currentSection) {
-        setActiveSection(currentSection.id);
-      }
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-
-    const handleEscape = (event) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-
-    const handleResize = () => {
-      if (window.innerWidth >= MOBILE_BREAKPOINT) {
-        setOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleEscape);
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleEscape);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [open]);
-
-  const closeMenu = () => setOpen(false);
-  const isActive = (href) => activeSection === href.replace("#", "");
-
+  const section = useScene(navigation);
   return (
-    <>
-      <header
-        className={`fixed inset-x-0 top-0 z-[70] transition duration-300 ${
-          scrolled || open
-            ? "border-b border-border bg-ink/90 shadow-[0_10px_40px_rgba(2,6,23,0.25)] backdrop-blur-xl"
-            : "bg-transparent"
-        }`}
-      >
-        <nav className="container-page flex h-16 items-center justify-between gap-4 sm:h-20">
-          <a
-            href="#home"
-            onClick={closeMenu}
-            className="group flex min-w-0 items-center gap-3"
-            aria-label="Go to home section"
-          >
-            <img
-              src="/favicon.avif"
-              alt="Rafsun Islam Taskin logo"
-              className="h-10 w-10 shrink-0 rounded-xl"
-            />
-
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold text-base sm:text-base">
-                {personal.name}
-              </span>
-              <span className="mt-0.5 hidden text-xs text-muted sm:block">
-                {personal.role}
-              </span>
-            </span>
-          </a>
-
-          <div className="hidden items-center rounded-full border border-border bg-white/[0.04] p-1 lg:flex">
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
-
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                    active
-                      ? "bg-cyan text-ink"
-                      : "text-soft hover:bg-white/[0.06] hover:text-base"
-                  }`}
-                >
-                  {link.label}
-                </a>
-              );
-            })}
-          </div>
-
-          <div className="hidden items-center gap-3 lg:flex">
-            <a
-              href={personal.social.resume}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-secondary py-2.5"
+    <header ref={section} className="nm-shell viewport">
+      <div className="nm-row">
+        <a href="#home" className="nm-mark" aria-label="Rafsun Islam Taskin, home">
+          <img className="nm-logo" src="/rt.svg" alt="" width="54" height="54" />
+        </a>
+        <a
+          className="nm-cv"
+          href={personal.social.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Resume
+          <Arrow />
+        </a>
+        <button
+          className="nm-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="md-drawer"
+          aria-label="Open navigation"
+        >
+          <span>Menu</span>
+          <i aria-hidden="true"></i>
+        </button>
+        <nav id="rt-nav" aria-label="Portfolio">
+          <a href="#home" aria-current="location">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              Resume
-            </a>
-
-            <a href="#contact" className="btn-primary py-2.5">
-              Hire Me
-            </a>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-white/5 transition hover:border-cyan/50 lg:hidden"
-            aria-label="Toggle navigation"
-            aria-expanded={open}
-          >
-            <span className="relative h-4 w-5">
-              <span
-                className={`absolute left-0 top-0 h-0.5 w-5 rounded-full bg-base transition ${
-                  open ? "translate-y-2 rotate-45" : ""
-                }`}
-              />
-
-              <span
-                className={`absolute left-0 top-2 h-0.5 w-5 rounded-full bg-base transition ${
-                  open ? "opacity-0" : ""
-                }`}
-              />
-
-              <span
-                className={`absolute left-0 top-4 h-0.5 w-5 rounded-full bg-base transition ${
-                  open ? "-translate-y-2 -rotate-45" : ""
-                }`}
-              />
-            </span>
-          </button>
+              <path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z" />
+            </svg>
+            <span>Home</span>
+          </a>
+          <a href="#experience">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2ZM8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3" />
+            </svg>
+            <span>Experience</span>
+          </a>
+          <a href="#projects">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M2 7V6q0-2 2-2h5l2 3h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20" />
+            </svg>
+            <span>Projects</span>
+          </a>
+          <a href="#skills">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16" />
+            </svg>
+            <span>Skills</span>
+          </a>
+          <a href="#research">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14" />
+            </svg>
+            <span>Research</span>
+          </a>
+          <a href="#about">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M16 7.5a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" />
+            </svg>
+            <span>About</span>
+          </a>
+          <a href="#contact">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2.5 7l9.5 7 9.5-7" />
+            </svg>
+            <span>Contact</span>
+          </a>
+          <i className="nm-line" aria-hidden="true"></i>
         </nav>
-      </header>
-
-      {open ? (
-        <div className="fixed inset-0 z-[60] overflow-y-auto bg-ink/96 backdrop-blur-2xl lg:hidden">
-          <div className="container-page flex min-h-dvh flex-col pb-6 pt-20">
-            <div className="mt-4 flex flex-col gap-3">
-              {navLinks.map((link, index) => {
-                const active = isActive(link.href);
-
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={closeMenu}
-                    className={`group flex items-center justify-between rounded-3xl border px-5 py-4 transition ${
-                      active
-                        ? "border-cyan/50 bg-cyan/10"
-                        : "border-border bg-white/[0.04] hover:border-cyan/50 hover:bg-cyan/10"
-                    }`}
-                  >
-                    <span>
-                      <span
-                        className={`block text-base font-semibold ${
-                          active ? "text-cyan" : "text-base"
-                        }`}
-                      >
-                        {link.label}
-                      </span>
-
-                      <span className="mt-1 block text-xs text-muted">
-                        Go to {link.label.toLowerCase()} section
-                      </span>
-                    </span>
-
-                    <span
-                      className={`font-mono text-xs ${
-                        active
-                          ? "text-cyan"
-                          : "text-muted group-hover:text-cyan"
-                      }`}
-                    >
-                      0{index + 1}
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <a
-                href={personal.social.resume}
-                target="_blank"
-                rel="noreferrer"
-                onClick={closeMenu}
-                className="btn-secondary px-3 py-3 text-sm"
+      </div>
+      <div className="md-layer">
+        <div className="md-shade" aria-hidden="true"></div>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="md-title"
+          className="md-drawer"
+          id="md-drawer"
+        >
+          <div className="md-head">
+            <h2 id="md-title">Menu</h2>
+            <button type="button" className="md-dismiss" aria-label="Close menu">
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.65"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                Resume
-              </a>
-
-              <a
-                href="#contact"
-                onClick={closeMenu}
-                className="btn-primary px-3 py-3 text-sm"
-              >
-                Hire Me
-              </a>
-            </div>
+                <path d="M6 6l12 12M6 18 18 6" />
+              </svg>
+            </button>
+          </div>
+          <div className="md-tail">
+            <a
+              className="md-resume"
+              href={personal.social.resume}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              View Resume <Arrow />
+            </a>
           </div>
         </div>
-      ) : null}
-    </>
+      </div>
+    </header>
   );
 }

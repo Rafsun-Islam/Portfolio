@@ -1,0 +1,371 @@
+#root .band.contact {
+  padding-block: 4.3cqw 2.6cqw;
+  --edge: #ffffff29;
+  background: var(--bg);
+  color: var(--fg);
+}
+#root .contact button {
+  font: inherit;
+  letter-spacing: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  border: 0;
+  color: inherit;
+  background: none;
+  padding: 0;
+  min-height: 42px;
+}
+#root .contact button:hover {
+  color: var(--pop);
+}
+#root .contact .contact-top,
+#root .mail-head,
+#root .mail-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#root .contact-top .meta,
+#root .contact .address,
+#root .write-row,
+#root .to-line {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+#root .contact time {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+#root .mail-grid {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  margin: 1cqw 0 2.8cqw;
+}
+#root .mail-grid h2 {
+  font:
+    600 10.5cqw/0.88 Arial,
+    sans-serif;
+  letter-spacing: -0.073em;
+  margin: 0;
+  align-self: end;
+  grid-column: 1;
+  grid-row: 1;
+}
+#root .mail-grid h2 i {
+  display: inline-block;
+  font:
+    italic 1.14em/0.87 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  color: var(--pop);
+}
+#root .mail-grid h2 span {
+  color: var(--pop);
+  font-size: 0.74em;
+  margin-left: 0.05em;
+}
+#root .contact .channels {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  margin-top: 2.5cqw;
+}
+#root .contact .address {
+  width: fit-content;
+  max-width: 100%;
+  position: relative;
+  gap: 0.18em;
+}
+#root .contact .my-address {
+  font-size: clamp(15px, 2.08cqw, 29px);
+  letter-spacing: -0.034em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#root .contact .copy-address,
+#root .contact .close-form {
+  width: 40px;
+  color: var(--dim);
+  flex: none;
+}
+#root .contact .copy-address:hover,
+#root .contact .close-form:hover {
+  color: var(--pop);
+}
+#root .contact .copy-feedback {
+  position: absolute;
+  right: 0;
+  bottom: 94%;
+  background: #2b2e34;
+  font:
+    12px/1.3 Arial,
+    sans-serif;
+  color: var(--fg);
+  border: 1px solid var(--rule);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+#root .contact .copy-feedback:empty {
+  display: none;
+}
+#root .write-row {
+  gap: 2.6cqw;
+  margin-top: 2cqw;
+  flex-wrap: wrap;
+}
+#root .contact .begin-mail[aria-expanded="true"] svg {
+  display: none;
+}
+#root .contact .begin-mail[aria-expanded="true"]:after {
+  content: "×";
+  font-size: 1.36em;
+  font-weight: 400;
+}
+#root .letterspace:has(#rt-letter:not([hidden])) {
+  aspect-ratio: auto;
+}
+@container (max-width:715px) {
+  #root .letterspace:has(#rt-letter:not([hidden])) {
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+}
+#root .letterspace {
+  grid-column: 2;
+  grid-row: 1/3;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  width: 100%;
+  aspect-ratio: 460/424;
+  min-width: 0;
+  position: relative;
+}
+#root .contact .post-button {
+  width: 100%;
+  perspective: 950px;
+  grid-area: 1/1;
+}
+#root .contact [hidden] {
+  display: none;
+}
+#root .post {
+  width: 100%;
+  overflow: visible;
+  transform: rotateX(var(--tiltx, 0deg)) rotateY(var(--tilty, 0deg));
+  transition: transform 0.25s ease-out;
+}
+#root .letter-move {
+  transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.24, 1);
+}
+#root .post-button:is(:hover, :focus-visible) .letter-move {
+  transform: translateY(-40px);
+}
+#root .post-button .floatmail {
+  animation: floatpost 5.4s ease-in-out infinite;
+  transform-origin: 50% 55%;
+}
+#root .route-line {
+  animation: airpath 10s linear infinite;
+}
+@keyframes floatpost {
+  0%,
+  100% {
+    transform: translateY(5px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+@keyframes airpath {
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+#root #rt-letter {
+  grid-area: 1/1;
+  width: 100%;
+  min-width: 0;
+  background: #1e2025;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: 0 18px 38px #0002;
+  animation: unfold 0.32s ease-out;
+  overflow: hidden;
+  transform-origin: 50% 85%;
+  font-size: clamp(14px, 1.49cqw, 20px);
+}
+@keyframes unfold {
+  from {
+    opacity: 0.3;
+    transform: translateY(14px) rotateX(-6deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#root .mail-head {
+  padding: 5px 10px 5px 1.4em;
+  background: #272930;
+  border-bottom: 1px solid var(--rule);
+}
+#root .mail-head strong {
+  font-weight: 500;
+}
+#root .to-line,
+#root #rt-letter :is(input, textarea) {
+  width: calc(100% - 2.8em);
+  margin: 0 1.4em;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  color: var(--fg);
+  padding: 0.78em 0;
+  display: block;
+  box-shadow: none;
+  resize: none;
+  line-height: 1.45;
+}
+#root .to-line,
+#root #rt-letter input {
+  border-bottom: 1px solid var(--rule);
+}
+#root .to-line span {
+  color: var(--dim);
+  margin-right: 0.7em;
+}
+#root #rt-letter :is(input, textarea)::placeholder {
+  color: #b8bcc9;
+}
+#root #rt-letter :is(input, textarea):focus-visible {
+  outline: 1px solid #639fff;
+  outline-offset: 2px;
+}
+#root .mail-end {
+  padding: 0.8em 1.4em 1.3em;
+}
+
+#root .contact .contact-end {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "social top"
+    "credits credits";
+  align-items: center;
+  gap: 0.75rem 1rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.8cqw;
+}
+#root .contact-end .links {
+  grid-area: social;
+  margin: 0;
+  gap: 0 3cqw;
+  color: var(--fg);
+}
+#root .contact .credits {
+  grid-area: credits;
+  font-size: clamp(12px, 1.3cqw, 16px);
+  color: var(--dim);
+}
+#root .contact .to-top {
+  grid-area: top;
+  justify-self: end;
+  white-space: nowrap;
+  font-size: clamp(13px, 1.43cqw, 18px);
+  color: var(--dim);
+}
+#root .contact .to-top svg {
+  color: var(--pop);
+}
+@container (max-width:715px) {
+  #root .band.contact {
+    padding: 29px 6cqw 24px;
+  }
+  #root .mail-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+  }
+  #root .mail-grid h2 {
+    align-self: start;
+    font-size: min(14.9cqw, 74px);
+    margin: 35px 0 0;
+    white-space: nowrap;
+  }
+  #root .mail-grid h2 br {
+    display: none;
+  }
+  #root .mail-grid h2 i {
+    margin-left: 0.17em;
+  }
+  #root .letterspace {
+    order: 1;
+    max-width: 400px;
+    align-self: center;
+    margin: 14px auto 0;
+  }
+  #root .contact .channels {
+    order: 2;
+    margin: 0 0 32px;
+  }
+  #root .contact .my-address {
+    font-size: clamp(14px, 4.95cqw, 23px);
+  }
+  #root .write-row {
+    margin-top: 14px;
+    gap: 5cqw;
+  }
+  #root .contact .contact-end {
+    padding-top: 12px;
+    gap: 4px 12px;
+  }
+  #root .contact-end .links {
+    gap: 0 clamp(12px, 4cqw, 24px);
+  }
+  #root #rt-letter {
+    margin: 8px auto 14px;
+  }
+  #root #rt-letter :is(input, textarea) {
+    font-size: 16px;
+  }
+  #root .contact .meta {
+    letter-spacing: 0.01em;
+    gap: 0.5em;
+  }
+}
+@container (max-width:480px) {
+  #root .contact .contact-end {
+    grid-template-areas:
+      "social social"
+      "credits top";
+  }
+  #root .contact-end .links {
+    justify-content: space-between;
+    gap: 0 8px;
+  }
+}
+@container (max-width:350px) {
+  #root .contact .write-row {
+    gap: 12px;
+  }
+  #root .contact .my-address {
+    font-size: 4.82cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .contact :is(.post, .letter-move, .floatmail, .route-line, #rt-letter) {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}

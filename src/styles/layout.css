@@ -1,0 +1,188 @@
+#root .portfolio {
+  max-width: 1440px;
+  margin: auto;
+}
+#root .nm-shell .md-layer {
+  height: 100dvh;
+}
+#root .nm-shell .md-drawer {
+  max-height: calc(100dvh - 20px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+#home {
+  scroll-margin-top: var(--nm-h);
+}
+
+#root .contact .mail-status {
+  padding: 0 1.4em 1.2em;
+  font-size: 15px;
+  color: var(--action);
+}
+#root .contact .mail-status:empty {
+  display: none;
+}
+#root .contact button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  background: #f4f2ea;
+  color: #151517;
+  padding: 12px;
+  min-height: 44px;
+}
+.skip:focus {
+  top: 12px;
+}
+
+#root .e3.orbit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  height: clamp(595px, min(68cqw, 100svh), 880px);
+  padding: calc(var(--nm-h) + clamp(20px, 3.5svh, 37px)) var(--s) clamp(20px, 3svh, 36px);
+}
+#root .orbit .banner,
+#root .orbit footer {
+  position: static;
+}
+#root .orbit .model {
+  position: relative;
+  inset: auto;
+  transform: none;
+  justify-self: center;
+  width: min(100%, max(725px, 132svh));
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+@container (width > 650px) {
+  #root .orbit h1 {
+    line-height: 1.08;
+    word-spacing: 0.037em;
+  }
+}
+@container (max-width: 650px) {
+  #root .e3.orbit {
+    height: auto;
+    min-height: min(100svh, 752px);
+    grid-template-rows: auto minmax(210px, 1fr) auto;
+    gap: clamp(6px, 1.4svh, 12px);
+    padding-block: calc(var(--nm-h) + clamp(10px, 2svh, 20px)) clamp(12px, 2.5svh, 24px);
+  }
+  #root .orbit .model {
+    width: min(100cqw, 460px);
+    container-type: size;
+    height: auto;
+    align-self: stretch;
+  }
+  #root .orbit canvas {
+    position: absolute;
+    inset: 0;
+    margin-inline: auto;
+    width: min(100%, 150cqh);
+  }
+}
+@media (orientation: landscape) and (min-width: 520px) and (max-height: 500px) {
+  #root .nm-shell .nm-row {
+    min-height: 56px;
+  }
+  #root .nm-shell .nm-logo {
+    width: 36px;
+  }
+  #root .e3.orbit {
+    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: max(320px, 100svh);
+    min-height: 0;
+    gap: 6px 12px;
+    padding-block: calc(var(--nm-h) + 6px) 10px;
+  }
+  #root .orbit .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+  }
+  #root .orbit .banner h1 {
+    font-size: min(6cqw, 12svh);
+    line-height: 1;
+    text-align: left;
+  }
+  #root .orbit h1 i {
+    display: block;
+  }
+  #root .orbit .role {
+    font-size: 13px;
+  }
+  #root .orbit .role .cap {
+    text-align: left;
+    padding-left: 1.55em;
+  }
+  #root .orbit .model {
+    width: min(100%, 92svh);
+  }
+  #root .orbit footer {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr) auto;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+  #root .orbit .info {
+    grid-area: auto;
+    border: none;
+    padding: 0;
+    justify-content: space-between;
+  }
+  #root .orbit .info .file {
+    width: auto;
+    flex: 1;
+  }
+  #root .experience .pass-handle {
+    height: min(83%, max(310px, 91svh));
+  }
+  #root .ex-stage {
+    height: clamp(382px, 110svh, 490px);
+  }
+  #root .projects .scene-tile {
+    width: min(100%, clamp(284px, 82svh, 410px));
+    justify-self: center;
+  }
+  #root .projects .gd-steps button {
+    font-size: clamp(11px, 3.1svh, 13px);
+  }
+  #root .desk .instrument {
+    width: min(100%, clamp(244px, 69svh, 340px));
+    justify-self: center;
+  }
+  #root .desk .device {
+    width: 85%;
+    left: 7.5%;
+    transform: rotateX(16deg) rotateZ(-5deg);
+  }
+  #root .desk .pad-stage {
+    height: 124cqw;
+  }
+  #root .desk .sk-panel {
+    grid-template-columns: max(46px, 15cqw) minmax(0, 1fr) max(46px, 15cqw);
+  }
+  #root .desk .sk-panel :is(.sk-play, .sk-dial) {
+    min-width: 46px;
+    min-height: 46px;
+  }
+  #root .desk .sk-display span {
+    display: none;
+  }
+  #root .shelf {
+    width: min(100%, 94svh);
+    justify-self: center;
+  }
+}

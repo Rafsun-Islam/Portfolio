@@ -1,0 +1,282 @@
+.arrow {
+  flex: none;
+  width: 1.08em;
+  height: auto;
+  pointer-events: none;
+}
+#root .band a:not(.action) .arrow {
+  color: var(--action);
+}
+#root .portfolio .action {
+  min-height: clamp(46px, 4.3cqw, 54px);
+  padding: 0 1.18em;
+  border: 1px solid transparent;
+  background: var(--pop);
+  color: #10141c;
+  border-radius: 8px;
+  gap: 0.7em;
+  font:
+    600 clamp(14px, 1.35cqw, 17px)/1.25 Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+  justify-content: center;
+  white-space: nowrap;
+}
+#root .portfolio .action:not(:disabled):hover {
+  background: #90baff;
+  color: #10141c;
+}
+#root .portfolio :is(.hero-contact, .begin-mail[aria-expanded="true"]) {
+  background: transparent;
+  border-color: #ffffff40;
+  color: var(--fg);
+}
+#root .portfolio :is(.hero-contact, .begin-mail[aria-expanded="true"]):hover {
+  color: var(--fg);
+  background: #639fff10;
+  border-color: var(--action);
+}
+#root .nm-shell .nm-cv {
+  gap: 0.55em;
+  font-size: clamp(14px, 1.35cqw, 17px);
+  font-weight: 500;
+}
+#root .orbit .row {
+  gap: clamp(10px, 1.25cqw, 16px);
+}
+#root .orbit .row .action {
+  min-width: clamp(92px, 9cqw, 126px);
+}
+#root .orbit .info .file {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+}
+#root .orbit .info .module-caption {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#root
+  .portfolio
+  :is(
+    .info button,
+    .motion,
+    .ex-motion,
+    .browse button,
+    .stopcity,
+    .library-cycle,
+    .pause-library
+  ) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+  background: #ffffff04;
+  color: var(--fg);
+}
+#root .portfolio :is(.info button, .browse button) .arrow {
+  width: 20px;
+}
+#root .portfolio .info .arrow-down {
+  width: 1em;
+  color: var(--action);
+}
+#root
+  .portfolio
+  :is(
+    .info button,
+    .motion,
+    .ex-motion,
+    .browse button,
+    .stopcity,
+    .library-cycle,
+    .pause-library
+  ):is(:hover, :focus-visible) {
+  border-color: var(--action);
+  background: #639fff12;
+  color: var(--action);
+}
+#root .portfolio :is(.copy-address, .close-form) {
+  min-height: 44px;
+  width: 44px;
+  border-radius: 8px;
+}
+#root .portfolio :is(.copy-address, .close-form, .term button:not(.command)):not(:disabled):hover {
+  background: #639fff12;
+  color: var(--action);
+}
+#root .term :is(.transport, .prompt) button {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  flex: none;
+}
+#root .term .prompt input {
+  min-height: 44px;
+}
+#root .term button:disabled {
+  cursor: default;
+}
+#root
+  .band
+  :is(
+    .profiles a,
+    .case-links .source,
+    .scope-btn,
+    .pub-actions button,
+    .pub-actions a,
+    .write-row a,
+    .contact-end a
+  ) {
+  gap: 0.48em;
+  min-height: 44px;
+  font-size: clamp(14px, 1.35cqw, 17px);
+}
+#root .portfolio .send-message {
+  min-width: 10.6em;
+}
+#root .letterspace {
+  scroll-margin-top: calc(var(--nm-h) + 10px);
+}
+#root :is(.ex-stage, .pass-handle, .instrument, .device, .volume, .scene-tile) {
+  scroll-margin-top: var(--nm-h);
+}
+#root .pass-handle {
+  scroll-margin-bottom: 8px;
+}
+@media (pointer: coarse) {
+  #root #rt-letter :is(input, textarea),
+  #root .prompt input {
+    font-size: max(16px, 1em);
+    scroll-margin-top: calc(var(--nm-h) + 10px);
+  }
+}
+#root .contact .mail-status {
+  overflow-wrap: anywhere;
+}
+#root .contact .my-address {
+  line-height: 1.35;
+}
+#root .contact .write-row {
+  gap: clamp(14px, 2cqw, 26px);
+}
+#root .project-list .select-work .arrow {
+  display: none;
+  position: absolute;
+  width: 18px;
+  top: 2cqw;
+  right: 4px;
+}
+@container (width > 715px) {
+  #root .project-list .select-work[aria-pressed="true"] .arrow {
+    display: block;
+  }
+}
+#root .research .shelf-tools {
+  flex-wrap: nowrap;
+}
+#root .shelf-tools .open-caption {
+  min-width: 0;
+  width: 15em;
+}
+@container (max-width:715px) {
+  #root .portfolio .action {
+    padding-inline: 1em;
+    gap: 0.5em;
+  }
+  #root .portfolio .send-message {
+    width: 100%;
+  }
+  #root .contact .mail-end {
+    padding-top: 0.35em;
+  }
+}
+@container (max-width:650px) {
+  #root .orbit .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 290px);
+  }
+  #root .orbit .row .action {
+    min-width: 0;
+    padding-inline: 6px;
+  }
+}
+@container (max-width:380px) {
+  #root .portfolio .action {
+    padding-inline: 0.78em;
+    gap: 0.4em;
+  }
+  #root .orbit .row {
+    gap: 7px;
+  }
+  #root .contact .my-address {
+    font-size: 4.72cqw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #root
+    .portfolio
+    :is(
+      .action,
+      .info button,
+      .motion,
+      .ex-motion,
+      .browse button,
+      .stopcity,
+      .library-cycle,
+      .pause-library,
+      .copy-address,
+      .close-form
+    ) {
+    transition:
+      color 0.18s,
+      background 0.18s,
+      border-color 0.18s,
+      transform 0.18s;
+  }
+  #root
+    .portfolio
+    :is(
+      .action,
+      .info button,
+      .motion,
+      .ex-motion,
+      .browse button,
+      .stopcity,
+      .library-cycle,
+      .pause-library,
+      .copy-address,
+      .close-form
+    ):not(:disabled):active {
+    transform: scale(0.965);
+  }
+  #root :is(a, .info button, .browse button) .arrow {
+    transition: transform 0.18s;
+  }
+  #root a:hover .arrow-external {
+    transform: translate(2px, -2px);
+  }
+  #root a:hover .arrow-down {
+    transform: translateY(2px);
+  }
+  #root a:hover .arrow-up {
+    transform: translateY(-2px);
+  }
+  #root button:hover .arrow-left {
+    transform: translateX(-2px);
+  }
+  #root :is(.info, .browse) button:hover .arrow-right {
+    transform: translateX(2px);
+  }
+}

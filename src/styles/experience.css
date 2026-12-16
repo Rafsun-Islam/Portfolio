@@ -1,0 +1,285 @@
+#root .band.experience {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #18191c;
+  display: grid;
+  grid-template-columns: 53% 47%;
+  grid-template-rows: auto auto;
+  align-content: center;
+  padding: 0 0 0 5.35cqw;
+  min-height: clamp(522px, 62.5cqw, 830px);
+}
+#root .career-head {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  padding-top: 6cqw;
+}
+#root .career-head h2 {
+  margin: 1.2cqw 0 3.6cqw;
+  letter-spacing: -0.06em;
+}
+#root .career-list {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  border-top: 1px solid var(--rule);
+  margin-bottom: 6cqw;
+}
+#root .experience button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  letter-spacing: inherit;
+  border: 0;
+}
+#root .experience .position {
+  display: block;
+  position: relative;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  padding: 2.35cqw 0 2.6cqw;
+  transition: color 0.2s;
+}
+#root .position-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+#root .employer {
+  color: var(--dim);
+  font:
+    500 clamp(14px, 1.64cqw, 21px)/1.4 Arial,
+    sans-serif;
+  letter-spacing: -0.021em;
+}
+#root .position:first-child .employer:before {
+  content: "";
+  display: inline-block;
+  background: var(--pop);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 9px;
+  vertical-align: 2px;
+  box-shadow: 0 0 0 4px #639fff16;
+}
+#root .tenure {
+  font: 400 clamp(11px, 1.28cqw, 16px)/1.4 var(--mono);
+  letter-spacing: 0;
+  color: var(--dim);
+}
+#root .role-name {
+  display: block;
+  max-width: 93%;
+  font:
+    500 clamp(19px, 2.69cqw, 35px)/1.18 Arial,
+    sans-serif;
+  letter-spacing: -0.044em;
+  margin-top: 0.79cqw;
+  text-wrap: balance;
+}
+#root .position svg {
+  position: absolute;
+  right: 0;
+  width: clamp(17px, 2.26cqw, 28px);
+  bottom: 3.03cqw;
+  opacity: 0.53;
+  transform: rotate(-45deg);
+  transition: transform 0.27s;
+}
+#root .position[aria-pressed="true"] .role-name,
+#root .position:hover .role-name {
+  color: var(--pop);
+}
+#root .position[aria-pressed="true"] svg,
+#root .position:hover svg {
+  opacity: 1;
+  color: var(--pop);
+  transform: rotate(0);
+}
+#root .position[aria-pressed="true"] .employer {
+  color: var(--fg);
+}
+#root .ex-stage {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 44.5cqw;
+  display: flex;
+  justify-content: center;
+  perspective: 1000px;
+}
+#root .ex-stage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#ffffff29 0.78px, transparent 1px) center/17px 17px;
+  mask-image: radial-gradient(ellipse 69% 66% at 51% 45%, black 43%, transparent);
+}
+#root .experience .pass-handle {
+  display: block;
+  position: absolute;
+  height: 86%;
+  aspect-ratio: 316/552;
+  top: 0;
+  transform-origin: 50% 0;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+#root .experience .pass-handle:active {
+  cursor: grabbing;
+}
+#root .pass-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(7px 15px 11px #02030966);
+}
+#root .pass-foot {
+  position: absolute;
+  bottom: 3.1%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4cqw;
+  font: clamp(11px, 1.24cqw, 16px)/1.3 var(--mono);
+  color: var(--dim);
+  letter-spacing: 0;
+}
+#root .pass-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#root .pass-hint svg {
+  color: var(--pop);
+}
+#root .ex-motion:before {
+  width: 10px;
+  height: 11px;
+  border-inline: 3px solid;
+  box-sizing: border-box;
+  content: "";
+}
+#root .ex-motion.paused:before {
+  width: 0;
+  height: 0;
+  border: 0;
+  border-left: 9px solid;
+  border-block: 6px solid transparent;
+}
+@container (min-width:651px) and (max-width:790px) {
+  #root .role-name {
+    font-size: 2.72cqw;
+  }
+  #root .employer {
+    font-size: 13px;
+  }
+  #root .position-head {
+    gap: 4px;
+  }
+  #root .experience .position {
+    padding-block: 3.5cqw;
+  }
+  #root .position svg {
+    bottom: 3.8cqw;
+  }
+  #root .experience .pass-handle {
+    height: min(83%, 60cqw);
+  }
+}
+@container (max-width:650px) {
+  #root .band.experience {
+    padding: 0 6cqw 38px;
+    display: flex;
+    flex-direction: column;
+  }
+  #root .career-head {
+    align-self: stretch;
+    order: 1;
+    padding-top: 32px;
+  }
+  #root .career-head h2 {
+    margin: 8px 0 24px;
+    font-size: clamp(32px, 9.5cqw, 43px);
+  }
+  #root .experience .career-head h2 i {
+    margin-left: 0;
+  }
+  #root .career-list {
+    order: 3;
+    margin-bottom: 0;
+    align-self: stretch;
+  }
+  #root .experience .position {
+    padding: 18px 0;
+  }
+  #root .role-name {
+    font-size: clamp(17px, 4.92cqw, 23px);
+    max-width: 92%;
+    margin: 6px 0 0;
+  }
+  #root .position svg {
+    bottom: 20px;
+    width: 16px;
+  }
+  #root .employer {
+    font-size: 13px;
+  }
+  #root .ex-stage {
+    position: relative;
+    order: 2;
+    height: 456px;
+    margin: 0 -6cqw;
+    width: auto;
+    overflow: hidden;
+  }
+  #root .ex-stage:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 84px;
+    height: 3px;
+    border-radius: 3px;
+    background: #080a10;
+    box-shadow: 0 1px #929bad66;
+  }
+  #root .experience .pass-handle {
+    height: 87%;
+  }
+  #root .ex-stage .pass-foot {
+    bottom: 1.85%;
+    gap: 22px;
+  }
+}
+@container (max-width:375px) {
+  #root .role-name {
+    font-size: 17px;
+  }
+  #root .position-head {
+    flex-direction: column;
+    gap: 3px;
+  }
+  #root .position svg {
+    bottom: auto;
+    top: 20px;
+  }
+  #root .ex-stage {
+    height: 416px;
+  }
+  #root .experience .pass-handle {
+    height: 85%;
+  }
+}

@@ -1,0 +1,109 @@
+export default function library({ one, all, reduce, reveal }) {
+  const library = one(".research"),
+    book = one(".volume"),
+    tabs = all(".pick-paper"),
+    editions = all(".edition"),
+    caption = one(".open-caption span"),
+    pauseBook = one(".pause-library");
+  let selected = 0,
+    opened = false,
+    resting = reduce,
+    copyTimer;
+  function resetTilt() {
+    book.style.removeProperty("--yaw");
+    book.style.removeProperty("--pitch");
+  }
+  function openBook(value) {
+    opened = value;
+    resetTilt();
+    book.classList.toggle("is-open", opened);
+    book.setAttribute("aria-expanded", String(value));
+    one(".thesis-open").firstChild.textContent =
+      value && selected ? "Close thesis notes " : "Open thesis notes ";
+    if (value) book.setAttribute("aria-describedby", "res-text-" + selected);
+    else book.removeAttribute("aria-describedby");
+    caption.textContent = value ? "Close book" : "Open summary";
+    book.setAttribute(
+      "aria-label",
+      (value ? "Close " : "Open ") + (selected ? "thesis" : "review") + " summary",
+    );
+  }
+  function choose(i) {
+    selected = i;
+    tabs.forEach((b, j) => {
+      b.setAttribute("aria-expanded", String(i === j));
+      one("#" + b.getAttribute("aria-controls")).hidden = i !== j;
+      editions[j].hidden = i !== j;
+    });
+    openBook(false);
+  }
+  function pauseArt() {
+    library.classList.toggle("rest", resting);
+    pauseBook.classList.toggle("idle", resting);
+    pauseBook.setAttribute("aria-label", resting ? "Play book animation" : "Pause book animation");
+  }
+  function seeBook() {
+    if (library.clientWidth <= 715 || innerHeight <= 500) reveal(book);
+  }
+  book.onclick = one(".open-caption").onclick = () => openBook(!opened);
+  one(".library-cycle").onclick = () => choose(1 - selected);
+  one(".thesis-open").onclick = () => {
+    openBook(!opened);
+    seeBook();
+  };
+  tabs.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (i === selected) {
+          const p = one("#" + b.getAttribute("aria-controls"));
+          p.hidden = !p.hidden;
+          b.setAttribute("aria-expanded", String(!p.hidden));
+        } else {
+          choose(i);
+          seeBook();
+        }
+      }),
+  );
+  pauseBook.onclick = () => {
+    resting = !resting;
+    pauseArt();
+  };
+  book.onpointermove = (e) => {
+    if (reduce || opened || resting || e.pointerType !== "mouse") return;
+    const r = book.getBoundingClientRect();
+    book.style.setProperty("--yaw", ((e.clientX - r.left) / r.width - 0.5) * 42 + "deg");
+    book.style.setProperty("--pitch", (0.5 - (e.clientY - r.top) / r.height) * 24 + "deg");
+  };
+  book.onpointerleave = resetTilt;
+  library.onkeydown = (e) => {
+    if (e.key === "Escape" && opened) openBook(false);
+  };
+  one(".doi-copy").onclick = async () => {
+    const doi = "10.3390/biomedinformatics5030046",
+      msg = one(".doi-status");
+    let done = false;
+    try {
+      await navigator.clipboard.writeText(doi);
+      done = true;
+    } catch {
+      msg.textContent = doi;
+      const r = document.createRange();
+      r.selectNodeContents(msg);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(r);
+      try {
+        done = document.execCommand("copy");
+      } catch {}
+      if (done) selection.removeAllRanges();
+    }
+    clearTimeout(copyTimer);
+    if (done) {
+      msg.textContent = "DOI copied";
+      copyTimer = setTimeout(() => (msg.textContent = ""), 2200);
+    }
+  };
+  choose(0);
+  pauseArt();
+  return () => clearTimeout(copyTimer);
+}
