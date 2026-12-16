@@ -580,7 +580,7 @@
   color: var(--action);
 }
 #root .desk .sk-dial {
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
 }
 #root .desk .sk-dial:active {

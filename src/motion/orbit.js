@@ -167,6 +167,7 @@ export default function orbit({ one, all, reduce, frame, listen, intersections, 
       }
       const dx = x - start[0],
         dy = y - start[1];
+      if (!drag && e.pointerType === "touch" && abs(dy) >= abs(dx)) return;
       if (abs(dx) + abs(dy) > 4) drag = true;
       if (drag) {
         st.a = clamp(start[2] + dx * 0.006, range[0], range[1]);

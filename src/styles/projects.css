@@ -426,7 +426,7 @@
 }
 #root .demo canvas.sim-art {
   aspect-ratio: 544/410;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 #root .demo .demo-label {
   grid-row: 2;
@@ -452,7 +452,7 @@
 }
 #root .projects .scene-tile .drag-demo {
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 #root .projects .scene-tile .drag-demo:active {
   cursor: grabbing;

@@ -101,7 +101,7 @@
   width: 51%;
   aspect-ratio: 1.08;
   z-index: 1;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
   user-select: none;
 }

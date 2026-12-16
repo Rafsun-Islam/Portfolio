@@ -127,14 +127,15 @@ export default function keypad({ root, one, all, reduce, listen, reveal, interse
   let drag = null,
     moved = false;
   dial.onpointerdown = (e) => {
-    if (e.button !== 0) return;
-    drag = { id: e.pointerId, x: e.clientX };
+    if (!e.isPrimary || e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     moved = false;
     dial.setPointerCapture(e.pointerId);
   };
   dial.onpointermove = (e) => {
     if (!drag || drag.id !== e.pointerId) return;
     const dx = e.clientX - drag.x;
+    if (!moved && e.pointerType === "touch" && abs(e.clientY - drag.y) >= abs(dx)) return;
     if (abs(dx) >= 13) {
       moved = true;
       const step = Math.sign(dx);

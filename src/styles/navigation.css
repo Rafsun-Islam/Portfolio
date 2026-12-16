@@ -9,7 +9,8 @@ html {
 }
 #root .portfolio {
   position: relative;
-  --page: calc(100dvh - var(--nm-h));
+  /* Keep section positions stable when mobile browser controls slide away. */
+  --page: calc(100svh - var(--nm-h));
   isolation: isolate;
 }
 #root .nm-shell {

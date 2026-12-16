@@ -18,14 +18,16 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
     nav.style.setProperty("--nm-width", link.offsetWidth + "px");
     nav.style.setProperty("--nm-left", link.offsetLeft + "px");
   }
-  function update() {
+  function update(resized = false) {
     pending = false;
-    root.classList.toggle("nm-stuck", window.scrollY > 1);
     const edge = root.offsetHeight + Math.min(innerHeight * 0.28, 200);
-    active = sections.findLastIndex((section) => section.getBoundingClientRect().top <= edge);
-    if (active < 0) active = 0;
-    if (document.documentElement.scrollHeight - innerHeight - scrollY < 3)
-      active = links.length - 1;
+    const atEnd = document.documentElement.scrollHeight - innerHeight - scrollY < 3;
+    const next = atEnd
+      ? links.length - 1
+      : Math.max(0, sections.findLastIndex((section) => section.getBoundingClientRect().top <= edge));
+    root.classList.toggle("nm-stuck", window.scrollY > 1);
+    if (!resized && next === active) return;
+    active = next;
     links.forEach((link, i) => {
       if (active === i) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -54,7 +56,7 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
     drawer.classList.toggle("md-short", innerHeight < 570);
     drawer.classList.toggle("md-flat", innerHeight < 472);
     document.documentElement.style.setProperty("--nm-h", root.offsetHeight + "px");
-    update();
+    update(true);
   }
   menu.onclick = () => toggle(true);
   close.onclick = one(".md-shade").onclick = one(".md-resume").onclick = () => toggle(false);
@@ -124,7 +126,7 @@ export default function navigation({ root, one, all, listen, resizes, frame }) {
     () => {
       if (!pending) {
         pending = true;
-        frame(update);
+        frame(() => update());
       }
     },
     { passive: true },

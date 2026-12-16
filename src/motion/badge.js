@@ -108,6 +108,7 @@ export default function badge({ root, one, all, reduce, frame, listen, reveal, i
   handle.onpointermove = (e) => {
     if (!grab || e.pointerId !== grab.id) return;
     const dx = e.clientX - grab.px;
+    if (!dragged && e.pointerType === "touch" && abs(e.clientY - grab.py) >= abs(dx)) return;
     if (max(abs(dx), abs(e.clientY - grab.py)) > 6) dragged = true;
     if (!dragged) return;
     const next = clamp(grab.base - dx / (handle.offsetHeight * 0.014), -reach(), reach());

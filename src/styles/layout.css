@@ -42,7 +42,7 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 12px;
-  height: 100dvh;
+  height: 100svh;
   padding: calc(var(--nm-h) + clamp(20px, 3.5svh, 37px)) var(--s) clamp(20px, 3svh, 36px);
 }
 #root .orbit .banner,
@@ -68,7 +68,7 @@
 @container (max-width: 650px) {
   #root .e3.orbit {
     height: auto;
-    min-height: 100dvh;
+    min-height: 100svh;
     grid-template-rows: auto minmax(210px, 1fr) auto;
     gap: clamp(6px, 1.4svh, 12px);
     padding-block: calc(var(--nm-h) + clamp(10px, 2svh, 20px)) clamp(12px, 2.5svh, 24px);
@@ -99,7 +99,7 @@
   #root .e3.orbit {
     grid-template-columns: 40% minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    height: max(320px, 100dvh);
+    height: max(320px, 100svh);
     min-height: 0;
     gap: 6px 12px;
     padding-block: calc(var(--nm-h) + 6px) 10px;

@@ -955,7 +955,7 @@ export default function projects({
   for (let i of [1, 4]) {
     const el = demos[i];
     el.onpointerdown = (e) => {
-      if (e.button !== 0) return;
+      if (!e.isPrimary || e.button !== 0) return;
       el.setPointerCapture(e.pointerId);
       moved = false;
       held = {
@@ -965,12 +965,12 @@ export default function projects({
         angle: i === 1 ? homeAngle : spin,
         tilt: inclination,
       };
-      if (i === 4) shift = 0;
     };
     el.onpointermove = (e) => {
       if (!held || held.id !== e.pointerId) return;
       const dx = e.clientX - held.x,
         dy = e.clientY - held.y;
+      if (!moved && e.pointerType === "touch" && abs(dy) >= abs(dx)) return;
       if (abs(dx) + abs(dy) > 5) moved = true;
       if (!moved) return;
       if (i === 1) {
@@ -979,6 +979,7 @@ export default function projects({
         if (halted) homeTop = 0;
         caption(1, "Drag to turn · Floor plan");
       } else {
+        shift = 0;
         spin = held.angle + dx * 0.011;
         inclination = clamp(held.tilt - dy * 0.008, -1.22, 1.22);
       }

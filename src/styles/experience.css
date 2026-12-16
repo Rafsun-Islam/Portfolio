@@ -130,7 +130,7 @@
   aspect-ratio: 316/552;
   top: 0;
   transform-origin: 50% 0;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
   will-change: transform;
