@@ -27,7 +27,7 @@ html {
 }
 #root .nm-shell :is(button, a) {
   font:
-    500 clamp(13px, 1.52cqw, 20px)/1.25 Arial,
+    500 clamp(13px, 1.33cqw, 17px)/1.25 Arial,
     sans-serif;
   color: var(--fg);
   display: inline-flex;
@@ -295,7 +295,7 @@ html {
   #root .md-head h2 {
     margin: 0;
     font:
-      600 20px/1.2 Arial,
+      600 17px/1.2 Arial,
       sans-serif;
     letter-spacing: -0.035em;
   }
@@ -322,7 +322,7 @@ html {
     gap: 15px;
     min-height: clamp(45px, 12.7cqw, 50px);
     font:
-      500 16.5px/1.2 Arial,
+      500 15px/1.2 Arial,
       sans-serif;
     letter-spacing: -0.022em;
     padding: 0 14px;

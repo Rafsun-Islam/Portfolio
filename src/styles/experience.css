@@ -54,7 +54,7 @@
 #root .employer {
   color: var(--dim);
   font:
-    500 clamp(14px, 1.64cqw, 21px)/1.4 Arial,
+    500 clamp(14px, 1.43cqw, 18px)/1.4 Arial,
     sans-serif;
   letter-spacing: -0.021em;
 }
@@ -78,7 +78,7 @@
   display: block;
   max-width: 93%;
   font:
-    500 clamp(19px, 2.69cqw, 35px)/1.18 Arial,
+    500 clamp(16px, 2.35cqw, 31px)/1.18 Arial,
     sans-serif;
   letter-spacing: -0.044em;
   margin-top: 0.79cqw;
@@ -182,7 +182,7 @@
 }
 @container (min-width:651px) and (max-width:790px) {
   #root .role-name {
-    font-size: 2.72cqw;
+    font-size: 2.38cqw;
   }
   #root .employer {
     font-size: 13px;
@@ -213,7 +213,7 @@
   }
   #root .career-head h2 {
     margin: 8px 0 24px;
-    font-size: clamp(32px, 9.5cqw, 43px);
+    font-size: clamp(29px, 8.4cqw, 38px);
   }
   #root .experience .career-head h2 i {
     margin-left: 0;
@@ -227,7 +227,7 @@
     padding: 18px 0;
   }
   #root .role-name {
-    font-size: clamp(17px, 4.92cqw, 23px);
+    font-size: clamp(15px, 4.35cqw, 20px);
     max-width: 92%;
     margin: 6px 0 0;
   }
@@ -266,7 +266,7 @@
 }
 @container (max-width:375px) {
   #root .role-name {
-    font-size: 17px;
+    font-size: 15px;
   }
   #root .position-head {
     gap: 3px;

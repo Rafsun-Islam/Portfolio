@@ -38,7 +38,7 @@
   border-color: var(--pop);
 }
 #root .projects .counter {
-  font: 400 clamp(12px, 1.38cqw, 17px) var(--mono);
+  font: 400 clamp(12px, 1.21cqw, 15px) var(--mono);
   color: var(--dim);
   margin-right: 1cqw;
 }
@@ -124,7 +124,7 @@
 }
 #root .case-info h3 {
   font:
-    600 clamp(28px, 4.08cqw, 57px)/1.05 Arial,
+    600 clamp(25px, 3.6cqw, 50px)/1.05 Arial,
     sans-serif;
   letter-spacing: -0.052em;
   margin: 1.5cqw 0;
@@ -133,11 +133,11 @@
   line-height: 1.56;
   max-width: 42ch;
   font:
-    400 clamp(15px, 1.67cqw, 22px)/1.56 Arial,
+    400 clamp(14px, 1.46cqw, 19px)/1.56 Arial,
     sans-serif;
 }
 #root .technologies {
-  font: 400 clamp(12px, 1.38cqw, 18px)/1.6 var(--mono);
+  font: 400 clamp(12px, 1.21cqw, 16px)/1.6 var(--mono);
   color: #9dbfff;
   margin: 1.65cqw 0 2.6cqw;
   letter-spacing: -0.024em;
@@ -187,13 +187,13 @@
 #root .case-scope h4 {
   margin: 0 0 0.55em;
   font:
-    500 clamp(18px, 2cqw, 24px)/1.2 Arial,
+    500 clamp(16px, 1.75cqw, 21px)/1.2 Arial,
     sans-serif;
   letter-spacing: -0.04em;
   color: var(--fg);
 }
 #root .case-scope p {
-  font-size: clamp(14px, 1.46cqw, 18px);
+  font-size: clamp(14px, 1.27cqw, 16px);
 }
 #root .project-list {
   display: grid;
@@ -212,7 +212,7 @@
   text-align: left;
   justify-content: flex-start;
   font:
-    500 clamp(13px, 1.6cqw, 20px)/1.36 Arial,
+    500 clamp(13px, 1.4cqw, 17px)/1.36 Arial,
     sans-serif;
   letter-spacing: -0.03em;
   gap: 0.86em;
@@ -324,7 +324,7 @@
   }
   #root .project-head h2 {
     margin-top: 25px;
-    font-size: clamp(35px, 10cqw, 52px);
+    font-size: clamp(31px, 8.84cqw, 46px);
   }
   #root .projects .case {
     grid-template-columns: 100%;
@@ -336,7 +336,7 @@
     justify-self: center;
   }
   #root .case-info h3 {
-    font-size: clamp(28px, 7.55cqw, 37px);
+    font-size: clamp(25px, 6.67cqw, 33px);
     margin: 10px 0;
   }
   #root .projects .case-info {

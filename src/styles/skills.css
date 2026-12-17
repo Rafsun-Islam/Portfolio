@@ -68,13 +68,13 @@
 }
 #root .sk-copy strong {
   font:
-    500 clamp(19px, 2.37cqw, 33px)/1.14 Arial,
+    500 clamp(16px, 2.07cqw, 29px)/1.14 Arial,
     sans-serif;
   letter-spacing: -0.042em;
 }
 #root .sk-row .tool-line {
   font:
-    400 clamp(13px, 1.52cqw, 19px)/1.45 Arial,
+    400 clamp(13px, 1.33cqw, 16px)/1.45 Arial,
     sans-serif;
   letter-spacing: -0.013em;
   color: var(--dim);
@@ -119,7 +119,7 @@
   align-items: center;
   color: var(--dim);
   min-height: 44px;
-  font-size: clamp(14px, 1.5cqw, 20px);
+  font-size: clamp(14px, 1.31cqw, 17px);
 }
 #root .sk-more summary:before {
   content: "+";
@@ -130,7 +130,7 @@
   content: "−";
 }
 #root .sk-more p {
-  font-size: clamp(13px, 1.47cqw, 18px);
+  font-size: clamp(13px, 1.28cqw, 16px);
   line-height: 1.75;
 }
 #root .pad-stage {
@@ -455,7 +455,7 @@
   gap: 0 1.6cqw;
   text-align: center;
   padding-top: 3cqw;
-  font-size: clamp(14px, 3.96cqw, 21px);
+  font-size: clamp(14px, 3.5cqw, 18px);
   line-height: 1.35;
 }
 #root #sk-example .use-label {
@@ -496,7 +496,7 @@
     margin-bottom: 0;
   }
   #root .desk .sk-heading h2 {
-    font-size: clamp(34px, 9.8cqw, 46px);
+    font-size: clamp(30px, 8.65cqw, 41px);
     margin-top: 8px;
   }
   #root .desk .instrument {

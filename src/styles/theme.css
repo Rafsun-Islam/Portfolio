@@ -17,7 +17,7 @@
   overflow: hidden;
   height: clamp(550px, 64cqw, 870px);
   font:
-    400 clamp(14px, 1.55cqw, 21px)/1.45 Arial,
+    400 clamp(14px, 1.36cqw, 18px)/1.45 Arial,
     sans-serif;
   letter-spacing: -0.02em;
   background: var(--paper);
@@ -60,13 +60,13 @@
   inset: 3cqw var(--s) auto;
   justify-content: space-between;
   font-weight: 500;
-  font-size: clamp(13px, 1.42cqw, 18px);
+  font-size: clamp(13px, 1.24cqw, 16px);
   z-index: 4;
 }
 #root .e3 footer {
   inset: auto var(--s) 2.4cqw;
   color: var(--sub);
-  font-size: clamp(12px, 1.38cqw, 18px);
+  font-size: clamp(12px, 1.21cqw, 16px);
 }
 #root .e3 .cap {
   font: normal var(--micro)/1.48 var(--mono);
@@ -159,7 +159,7 @@
   pointer-events: none;
 }
 #root .orbit h1 {
-  font-size: 6.7cqw;
+  font-size: 5.92cqw;
   font-weight: 600;
   letter-spacing: -0.05em;
   margin: 0;
@@ -203,7 +203,7 @@
   width: clamp(211px, 27cqw, 360px);
 }
 #root .orbit .info strong {
-  font: 600 clamp(13px, 1.5cqw, 20px) var(--mono);
+  font: 600 clamp(13px, 1.31cqw, 17px) var(--mono);
   color: var(--tone);
   display: block;
 }
@@ -218,7 +218,7 @@
     gap: clamp(6px, 1.3svh, 12px);
   }
   #root .orbit .banner h1 {
-    font-size: min(14.25cqw, 55px);
+    font-size: min(12.59cqw, 48px);
     text-align: center;
   }
   #root .orbit h1 i {
@@ -281,7 +281,7 @@
   color: var(--pop);
 }
 #root .orbit .role {
-  font-size: clamp(13px, 1.68cqw, 22px);
+  font-size: clamp(13px, 1.47cqw, 19px);
 }
 
 #root .band {
@@ -289,7 +289,7 @@
   color: var(--fg);
   padding: 7.5cqw 5.35cqw;
   font:
-    400 clamp(14px, 1.58cqw, 21px)/1.55 Arial,
+    400 clamp(14px, 1.38cqw, 18px)/1.55 Arial,
     sans-serif;
   letter-spacing: -0.018em;
 }
@@ -318,7 +318,7 @@
 }
 #root .band h2 {
   font:
-    600 clamp(37px, 5cqw, 74px)/1.04 Arial,
+    600 clamp(33px, 4.42cqw, 66px)/1.04 Arial,
     sans-serif;
   letter-spacing: -0.055em;
   margin: 1.3cqw 0 0;
@@ -332,7 +332,7 @@
 }
 #root .band h3 {
   font:
-    500 clamp(20px, 2.64cqw, 36px)/1.16 Arial,
+    500 clamp(17px, 2.31cqw, 32px)/1.16 Arial,
     sans-serif;
   letter-spacing: -0.037em;
   margin: 1cqw 0 0.72cqw;
@@ -347,7 +347,7 @@
   gap: 0.55em;
   color: inherit;
   font:
-    500 clamp(14px, 1.55cqw, 21px)/1.35 Arial,
+    500 clamp(14px, 1.36cqw, 18px)/1.35 Arial,
     sans-serif;
   text-decoration: none;
   min-height: 43px;
@@ -378,11 +378,11 @@
   align-items: center;
   gap: 2cqw;
   min-height: clamp(56px, 7cqw, 95px);
-  font-size: clamp(16px, 2cqw, 28px);
+  font-size: clamp(15px, 1.75cqw, 25px);
   letter-spacing: -0.032em;
 }
 #root .band summary small {
-  font: 400 clamp(12px, 1.4cqw, 18px) var(--mono);
+  font: 400 clamp(12px, 1.23cqw, 16px) var(--mono);
   margin-left: auto;
   color: var(--dim);
   letter-spacing: 0;
@@ -409,11 +409,11 @@
   padding-top: 3cqw;
 }
 #root .degree h3 {
-  font-size: clamp(19px, 2.14cqw, 31px);
+  font-size: clamp(16px, 1.87cqw, 28px);
 }
 #root .band .bio {
   color: var(--fg);
-  font-size: clamp(21px, 2.65cqw, 36px);
+  font-size: clamp(18px, 2.32cqw, 32px);
   letter-spacing: -0.036em;
   line-height: 1.29;
   margin: 0 0 1.65cqw;
@@ -462,7 +462,7 @@
     padding: 45px 6cqw;
   }
   #root .band h2 {
-    font-size: clamp(33px, 9.5cqw, 42px);
+    font-size: clamp(29px, 8.4cqw, 37px);
     margin-top: 8px;
   }
   #root .band h3 {
@@ -517,12 +517,12 @@
 }
 #root .intro .bio {
   margin: 3.2cqw 0 1.8cqw;
-  font-size: clamp(19px, 2.44cqw, 35px);
+  font-size: clamp(16px, 2.13cqw, 31px);
   line-height: 1.34;
   text-wrap: pretty;
 }
 #root .intro .degree h3 {
-  font-size: clamp(18px, 2.19cqw, 29px);
+  font-size: clamp(16px, 1.91cqw, 26px);
   line-height: 1.19;
   margin-block: 1.1cqw;
 }
@@ -761,7 +761,7 @@
     padding-block: 40px;
   }
   #root .intro .bio {
-    font-size: clamp(20px, 4.6cqw, 25px);
+    font-size: clamp(17px, 4.07cqw, 22px);
     margin: 23px 0 14px;
   }
   #root .intro .degree h3 {

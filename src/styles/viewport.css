@@ -67,7 +67,7 @@
 }
 @container (width > 715px) {
   #root .band:not(.contact) h2 {
-    font-size: clamp(34px, min(5cqw, 7svh), 72px);
+    font-size: clamp(30px, min(4.42cqw, 6.18svh), 64px);
     margin-top: min(1cqw, 1.1svh);
   }
   #root .band:is(.projects, .research, .contact) {
@@ -88,10 +88,10 @@
   }
   #root .case-info h3 {
     margin-block: min(1.5cqw, 1.6svh);
-    font-size: clamp(28px, min(4cqw, 6svh), 57px);
+    font-size: clamp(25px, min(3.53cqw, 5.3svh), 50px);
   }
   #root .projects .case-info p {
-    font-size: clamp(15px, min(1.67cqw, 2.4svh), 22px);
+    font-size: clamp(14px, min(1.46cqw, 2.1svh), 19px);
   }
   #root .technologies {
     margin-block: min(1.7cqw, 2svh);
@@ -118,14 +118,14 @@
     top: min(2.5cqw, 2.6svh);
   }
   #root .pub-title {
-    font-size: clamp(21px, min(2.84cqw, 3.9svh), 37px);
+    font-size: clamp(18px, min(2.48cqw, 3.45svh), 33px);
   }
   #root .pub-info {
     margin-top: -1svh;
     padding-bottom: min(2.5cqw, 2.4svh);
   }
   #root .pub-info .pub-sub {
-    font-size: clamp(14px, min(1.62cqw, 2.25svh), 21px);
+    font-size: clamp(14px, min(1.42cqw, 1.97svh), 18px);
   }
   #root .pub-info .credit, #root .pub-actions {
     margin-top: min(1.6cqw, 1.8svh);
@@ -142,7 +142,7 @@
     width: 100%;
   }
   #root .contact .mail-grid h2 {
-    font-size: min(10.5cqw, 14svh);
+    font-size: min(9.28cqw, 12.37svh);
   }
   #root .contact .channels {
     margin-top: var(--space);
@@ -151,10 +151,10 @@
 @container (width > 760px) {
   #root .band.about {
     padding-block: min(2.5svh, 32px);
-    font-size: clamp(14px, min(1.58cqw, 2.15svh), 21px);
+    font-size: clamp(14px, min(1.38cqw, 1.88svh), 18px);
   }
   #root .about .intro .bio {
-    font-size: clamp(18px, min(2.38cqw, 3.45svh), 35px);
+    font-size: clamp(16px, min(2.08cqw, 3.05svh), 31px);
     margin-block: min(2.7cqw, 2.7svh) min(1.6cqw, 1.6svh);
   }
   #root .about .intro .degree {
@@ -163,7 +163,7 @@
   }
   #root .about .intro .degree h3 {
     margin-block: min(1cqw, 1svh);
-    font-size: clamp(17px, min(2.14cqw, 2.85svh), 29px);
+    font-size: clamp(15px, min(1.87cqw, 2.49svh), 26px);
   }
   #root .about .intro details {
     margin-top: min(2cqw, 2svh);
@@ -214,11 +214,11 @@
     margin-inline: auto;
   }
   #root .about .intro h2 {
-    font-size: clamp(30px, 9cqw, 42px);
+    font-size: clamp(27px, 7.95cqw, 37px);
   }
   #root .about .intro .bio {
     margin: 2svh 0 1.5svh;
-    font-size: clamp(17px, 2.5svh, 24px);
+    font-size: clamp(15px, 2.18svh, 21px);
   }
   #root .about .intro .degree {
     padding-top: min(2svh, 22px);
@@ -280,7 +280,7 @@
     gap: 4px;
   }
   #root .desk .sk-copy strong {
-    font-size: clamp(16px, 4.5cqw, 18px);
+    font-size: clamp(15px, 3.98cqw, 16px);
   }
   #root .desk .sk-row .tool-line {
     font-size: clamp(13px, 3.6cqw, 14px);
@@ -347,7 +347,7 @@
   }
   #root .project-head h2 {
     margin-top: 1.6svh;
-    font-size: clamp(30px, 8.8cqw, 42px);
+    font-size: clamp(27px, 7.77cqw, 37px);
   }
   #root .projects .case {
     padding-block: 1svh 2svh;
@@ -364,7 +364,7 @@
   }
   #root .case-info h3 {
     margin-block: 1svh;
-    font-size: clamp(25px, 6.8cqw, 35px);
+    font-size: clamp(22px, 6cqw, 31px);
     text-wrap: balance;
   }
   #root .projects .case-info p {
@@ -404,7 +404,7 @@
     top: 1.3svh;
   }
   #root .pub-title {
-    font-size: clamp(17px, 4.8cqw, 21px);
+    font-size: clamp(15px, 4.24cqw, 18px);
     text-wrap: balance;
   }
   #root .pub-info {
@@ -468,14 +468,14 @@
     }
     #root .experience .career-head h2 {
       margin-block: 4px 10px;
-      font-size: 31px;
+      font-size: 28px;
     }
     #root .experience .ex-stage {
       height: clamp(238px, calc(var(--page) - 300px), 390px);
     }
     #root .desk .sk-heading h2 {
       margin-top: 3px;
-      font-size: 31px;
+      font-size: 28px;
     }
     #root .desk .sk-row {
       align-items: center;
@@ -515,7 +515,7 @@
       --space: 8px;
     }
     #root .band :is(.project-head, .sk-heading, .library-head, .career-head, .intro) h2 {
-      font-size: 28px;
+      font-size: 25px;
       margin-block: 4px;
     }
     #root .experience .position {
@@ -620,7 +620,7 @@
   #root .about .intro h2 {
     margin: 0;
     line-height: 44px;
-    font-size: clamp(23px, 4.5cqw, 36px);
+    font-size: clamp(20px, 3.98cqw, 32px);
   }
   #root .about .intro p {
     grid-column: 1;
@@ -641,7 +641,7 @@
   }
   #root .band:not(.contact) h2 {
     margin-block: 0;
-    font-size: clamp(25px, 4cqw, 32px);
+    font-size: clamp(22px, 3.53cqw, 29px);
   }
   #root .band.experience {
     display: grid;
@@ -663,7 +663,7 @@
     padding-block: 1.65svh;
   }
   #root .experience .role-name {
-    font-size: clamp(16px, 2.55cqw, 21px);
+    font-size: clamp(15px, 2.23cqw, 18px);
   }
   #root .experience .position svg {
     bottom: 2svh;
@@ -693,7 +693,7 @@
     padding: 0;
   }
   #root .projects .case-info h3 {
-    font-size: clamp(21px, 3.3cqw, 30px);
+    font-size: clamp(18px, 2.92cqw, 27px);
     margin-block: 1.4svh;
   }
   #root .projects .case-info p {
@@ -781,7 +781,7 @@
     aspect-ratio: 1.12;
   }
   #root .research .pub-title {
-    font-size: clamp(16px, 2.4cqw, 20px);
+    font-size: clamp(15px, 2.1cqw, 17px);
   }
   #root .contact .mail-grid {
     display: grid;
@@ -790,7 +790,7 @@
     margin: 1svh 0;
   }
   #root .contact .mail-grid h2 {
-    font-size: min(7.5cqw, 13svh);
+    font-size: min(6.63cqw, 11.49svh);
     margin: 0;
   }
   #root .contact .mail-grid h2 br {
@@ -807,7 +807,7 @@
     margin: 1svh 0 0;
   }
   #root .contact .my-address {
-    font-size: clamp(15px, 2.2cqw, 20px);
+    font-size: clamp(14px, 1.92cqw, 17px);
   }
   #root .contact .write-row {
     gap: 10px;
@@ -837,7 +837,7 @@
     top: 3%;
   }
   #root .band.desk .sk-heading h2 {
-    font-size: 24px;
+    font-size: 21px;
   }
   #root .about .intro .bio {
     font-size: 15px;

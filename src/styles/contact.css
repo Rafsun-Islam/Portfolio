@@ -50,7 +50,7 @@
 }
 #root .mail-grid h2 {
   font:
-    600 10.5cqw/0.88 Arial,
+    600 9.28cqw/0.88 Arial,
     sans-serif;
   letter-spacing: -0.073em;
   margin: 0;
@@ -84,7 +84,7 @@
   gap: 0.18em;
 }
 #root .contact .my-address {
-  font-size: clamp(15px, 2.08cqw, 29px);
+  font-size: clamp(14px, 1.81cqw, 26px);
   letter-spacing: -0.034em;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -200,7 +200,7 @@
   animation: unfold 0.32s ease-out;
   overflow: hidden;
   transform-origin: 50% 85%;
-  font-size: clamp(14px, 1.49cqw, 20px);
+  font-size: clamp(14px, 1.3cqw, 17px);
 }
 @keyframes unfold {
   from {
@@ -280,7 +280,7 @@
   grid-area: top;
   justify-self: end;
   white-space: nowrap;
-  font-size: clamp(13px, 1.43cqw, 18px);
+  font-size: clamp(13px, 1.25cqw, 16px);
   color: var(--dim);
 }
 #root .contact .to-top svg {
@@ -298,7 +298,7 @@
   }
   #root .mail-grid h2 {
     align-self: start;
-    font-size: min(14.9cqw, 74px);
+    font-size: min(13.17cqw, 66px);
     margin: 35px 0 0;
     white-space: nowrap;
   }
@@ -319,7 +319,7 @@
     margin: 0 0 32px;
   }
   #root .contact .my-address {
-    font-size: clamp(14px, 4.95cqw, 23px);
+    font-size: clamp(14px, 4.37cqw, 20px);
   }
   #root .write-row {
     margin-top: 14px;
@@ -359,7 +359,7 @@
     gap: 12px;
   }
   #root .contact .my-address {
-    font-size: 4.82cqw;
+    font-size: 4.48cqw;
   }
 }
 @media (prefers-reduced-motion: reduce) {
